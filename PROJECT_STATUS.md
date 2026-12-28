@@ -1,77 +1,86 @@
-# Status do projeto
+# Status do Projeto (`PROJECT_STATUS.md`)
 
-## Objetivo atual
+## Objetivo do Projeto
 
-Construir uma API de gerenciamento de colaboradores para o desafio técnico de Engenheiro de Software Júnior do Banco Itaú, com arquitetura Hexagonal, DDD, testes, documentação e execução via Docker.
+Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técnico de Engenheiro(a) de Software Júnior do Banco Itaú, aplicando Java 17, Spring Boot 3.x, Arquitetura Hexagonal, DDD, SOLID, testes automatizados comportamentais, OpenAPI/Swagger e Docker.
 
-## Etapa atual
+---
 
-**Etapa 1 — Infraestrutura e contexto para desenvolvimento assistido por IA**
+## Estado das Etapas
 
-## Concluído
+### ✅ ETAPA 1 — Infraestrutura e Arquitetura de IA (CONCLUÍDA)
+- [x] Repositório Git local configurado com GitFlow (`main` e `develop`).
+- [x] Conexão remota SSH configurada e sincronizada com o GitHub.
+- [x] Análise aprofundada do edital (`teste junior.md`).
+- [x] Extração do PRD oficial para `docs/prd.md`.
+- [x] Construção da especificação funcional e técnica em `docs/spec.md`.
+- [x] `AGENTS.md` completo: stack, comandos Maven, regras de camadas, convenções e anti-patterns.
+- [x] `AI_USAGE.md` completo com as 10 seções obrigatórias do desafio e análise do OmniRoute.
+- [x] Contexto técnico centralizado em `CLOUD.md`.
+- [x] `README.md` raiz criado com instruções completas, comandos, Docker, Swagger e curl.
+- [x] Agentes especializados criados em `cloud/agents/` (`mentor`, `code-reviewer`, `test-engineer`).
+- [x] Rules permanentes criadas em `cloud/rules/` (`architecture`, `coding-standards`, `testing`, `security`, `workflow`).
+- [x] Skills reutilizáveis criadas em `cloud/skills/` (`official-documentation`, `decision-analysis`, `git-commit-assistant`).
+- [x] Workflows criados em `cloud/workflows/` (`engineering-lifecycle`, `context-handoff`).
+- [x] Catálogo de prompts reutilizáveis criado em `cloud/prompts/`.
+- [x] Auditoria final de consistência e alinhamento com o edital.
 
-- Projeto inicial criado com Java e Spring Boot.
-- Git local inicializado.
-- Branches `main` e `develop` configuradas.
-- Repositório remoto configurado via SSH.
-- Branches publicadas no GitHub.
-- Análise inicial do desafio e do `pom.xml` realizada.
-- Proposta de arquitetura de IA aprovada.
-- `CLOUD.md` criado.
-- `AI_USAGE.md` criado.
-- `PROJECT_STATUS.md` criado.
-- Agentes Mentor, Code Reviewer e Test Engineer criados em `cloud/agents/`.
-- Rules de fluxo, arquitetura, código, testes e segurança criadas em `cloud/rules/`.
-- Skills de documentação oficial, análise de decisões e Git Commit Assistant criadas em `cloud/skills/`.
-- Workflows de ciclo de engenharia e transferência de contexto criados em `cloud/workflows/`.
-- Referência do OmniRoute criada em `cloud/omniroute/`.
-- Ponto de entrada `AGENTS.md` criado com roteamento declarativo por tipo de tarefa.
-- Catálogo de integração criado em `cloud/README.md`.
-- Agents e Workflows passaram a declarar Skills e rules associadas.
+---
 
-## Pendente nesta etapa
+## 📋 Mapeamento de Pendências para as Próximas Sessões
 
-- Revisar o conteúdo de todos os componentes criados.
-- Validar se a ferramenta OmniRoute reconhece alguma convenção adicional no ambiente real.
-- Atualizar o `AI_USAGE.md` com o uso real durante o desenvolvimento.
-- Decidir quando registrar o primeiro commit da arquitetura de IA.
+### 1. O que já está concluído agora:
+- Toda a infraestrutura documental de IA, regras, skills, workflows, prompts, spec e README.
 
-## Pendências técnicas do projeto
+### 2. O que depende diretamente da implementação do software (Fase 2):
+- [ ] Ajustar versão do Spring Boot no `pom.xml` para 3.x.
+- [ ] Desenhar e criar os pacotes da Arquitetura Hexagonal (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
+- [ ] Implementar Entidade rica `Employee` e Value Object de e-mail no domínio.
+- [ ] Implementar Portas e Casos de Uso (`CreateEmployee`, `ListEmployees`, `DeleteEmployee`).
+- [ ] Implementar Controllers REST e DTOs com validação Bean Validation.
+- [ ] Implementar Adaptadores JPA com PostgreSQL e migrações Flyway.
+- [ ] Implementar testes unitários (JUnit 5 + Mockito) cobrindo todos os critérios de aceitação.
+- [ ] Criar `Dockerfile` e `docker-compose.yml`.
 
-- O `pom.xml` usa Spring Boot `4.2.1`, enquanto o desafio exige Spring Boot `3.x`.
-- A API de colaboradores ainda não foi implementada.
-- Ainda não existem domínio, casos de uso, portas, adaptadores ou persistência.
-- Ainda não existem testes de negócio.
-- Ainda não existem Dockerfile, Docker Compose, README ou documentação da especificação.
+### 3. O que só poderá ser finalizado no encerramento do projeto (Fase 3):
+- [ ] Preenchimento final dos números de tempo e % de código gerado no `AI_USAGE.md`.
+- [ ] Validação do link do Swagger UI e dos comandos curl com a aplicação rodando.
+- [ ] Validação final da execução containerizada via Docker.
+- [ ] Exportação opcional das sessões higienizadas para `docs/ai-sessions/`.
+- [ ] Merge final da branch `develop` para `main` com tag de entrega.
 
-## Decisões importantes
+---
 
-- Usar GitFlow com `main` estável e `develop` para desenvolvimento.
-- Construir a infraestrutura de IA antes da arquitetura da aplicação.
-- Usar Arquitetura Hexagonal de forma proporcional ao escopo.
-- Manter poucos agentes especializados.
-- Priorizar documentação oficial do Java e do Spring.
-- Tratar o OmniRoute como roteador externo; a persistência de contexto ficará no repositório.
-- Não versionar credenciais, tokens ou dados sensíveis.
+## Decisões Arquiteturais Registradas
 
-## Problemas conhecidos
+1. **GitFlow:** Branches `main` (produção/estável) e `develop` (desenvolvimento ativo). Commits manuais com mensagens em português seguindo Conventional Commits.
+2. **Spring Boot:** Estritamente versão 3.x (exigência formal do edital).
+3. **Arquitetura de Software:** Arquitetura Hexagonal (Ports & Adapters) proporcional e enxuta, com domínio isolado de anotações de frameworks.
+4. **Camada de IA:** 3 agentes focados (Mentor, Reviewer, Test Engineer), 3 skills reutilizáveis e prompts padronizados, com total transparência e supervisão humana.
+5. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
 
-- A versão do Spring Boot precisa ser decidida e ajustada antes da implementação da API.
-- O roteamento declarativo e os componentes de agentes, rules, skills e workflows ainda precisam ser revisados pelo desenvolvedor.
+---
 
-## Última atividade
+## Última Atividade Realizada
 
-Foram criados os arquivos de contexto, a estrutura operacional em `cloud/` e o ponto de entrada `AGENTS.md`, conectando tarefas a Agents, Skills, rules e Workflows por um mapa declarativo.
+Finalização e auditoria completa da Etapa 1 (Arquitetura e Infraestrutura de IA), com a criação do `README.md`, `docs/prd.md`, `docs/spec.md`, catálogo de prompts em `cloud/prompts/`, expansão completa do `AGENTS.md`, preenchimento das 10 seções do `AI_USAGE.md` e mapeamento de pendências futuras.
 
-## Próximo passo exato
+---
 
-Revisar `AGENTS.md`, `cloud/README.md` e as referências entre componentes, validar a ausência de duplicações ou conflitos e, após aprovação, preparar manualmente o commit da arquitetura de IA na branch `develop` usando a skill `Git Commit Assistant`.
+## 🎯 Próximo Passo Exato (Para Início da Nova Sessão)
 
-## Regra de retomada
+> **Iniciar a Fase 2 (Arquitetura de Software):**
+> 1. Ajustar a versão do Spring Boot no `pom.xml` para 3.x.
+> 2. Desenhar e criar **exclusivamente a estrutura de pacotes da Arquitetura Hexagonal** (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
+> 3. **Não criar classes, entidades ou interfaces antecipadamente.** Validar e aprovar a estrutura de pacotes antes de qualquer implementação de funcionalidade.
 
-Ao retornar ao projeto, ler primeiro:
+---
 
-1. `PROJECT_STATUS.md`;
-2. `CLOUD.md`;
-3. `AI_USAGE.md`;
-4. o status do Git e a branch atual.
+## Protocolo de Retomada de Sessão
+
+Qualquer modelo ou agente que assumir a próxima sessão deve seguir a seguinte ordem de leitura:
+1. `AGENTS.md` (regras gerais, comandos e anti-patterns).
+2. `PROJECT_STATUS.md` (estado atual e próximo passo exato).
+3. `CLOUD.md` (visão geral técnica e decisões).
+4. `docs/spec.md` (especificação da API).
+5. Executar `git status` e verificar a branch atual (`develop`).

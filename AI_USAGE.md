@@ -1,229 +1,156 @@
-# Engenharia de software assistida por IA
+# Diário de Desenvolvimento com Agentes de IA (`AI_USAGE.md`)
 
-## 1. Visão geral
+Este documento cumpre o requisito obrigatório do Desafio Técnico para Engenheiro(a) de Software Júnior do Banco Itaú. Ele detalha com total transparência o setup tecnológico, a divisão do trabalho, as decisões técnicas, as intervenções humanas e o uso consciente de IA ao longo do projeto.
 
-Este projeto utiliza inteligência artificial como parte de uma esteira estruturada de engenharia de software. A IA apoia a análise de requisitos, o planejamento, a implementação colaborativa, os testes, a revisão de código e a documentação.
+---
 
-O objetivo não é delegar a construção inteira da aplicação a um modelo. O objetivo é combinar ferramentas de IA, documentação técnica, processos de revisão e participação humana para produzir uma solução que seja compreensível, verificável e tecnicamente justificável.
+## 1. Setup
 
-A utilização da IA segue três princípios:
+- **Ferramenta(s) e modelo(s) usados:**
+  - Interface de agente: Claude Code CLI integrada ao terminal Linux / IntelliJ IDEA.
+  - Modelos utilizados: Família Claude (Claude 3.5 Sonnet / Fable) e Gemini/GPT via roteamento.
+  - Camada de Roteamento Local: **OmniRoute** (executado localmente na máquina, permitindo alternância entre provedores e visualização de consumo em dashboard).
+- **Por que escolhi essa ferramenta:**
+  - A combinação do Claude Code no terminal com o OmniRoute local oferece independência de provedor único, acesso direto à inspeção dos arquivos do projeto e acompanhamento de cotas, sem depender de "caixas pretas".
+- **Arquivo de contexto criado (`AGENTS.md` / `CLOUD.md`) e o que coloquei nele:**
+  - `AGENTS.md` na raiz: Stack do projeto (Java 17, Spring Boot 3.x), comandos do Maven Wrapper (`./mvnw`), regras de isolamento das camadas hexagonais (o que pode depender do quê), convenções de testes comportamentais e lista expressa de anti-patterns a evitar.
+  - `CLOUD.md`: Contexto ampliado do projeto, requisitos obrigatórios vs diferenciais, status arquitetural e links para documentação oficial.
+- **Criei skills, comandos ou agentes? Quais e para quê?**
+  - **Agentes Especializados (`cloud/agents/`):**
+    - `mentor.md`: Engenheiro sênior para mentoria didática, perguntas reflexivas e orientação passo a passo sem entrega de código pronto.
+    - `code-reviewer.md`: Focado em SOLID, qualidade, legibilidade e limites estritos da Arquitetura Hexagonal.
+    - `test-engineer.md`: Focado em derivar cenários a partir dos critérios de aceite da spec (testes comportamentais e cenários negativos).
+  - **Skills Reutilizáveis (`cloud/skills/`):**
+    - `official-documentation`: Procedimento para priorizar e referenciar estritamente as documentações oficiais do Java e Spring Boot.
+    - `decision-analysis`: Procedimento para mapear contexto, alternativas, trade-offs e riscos antes de qualquer decisão técnica.
+    - `git-commit-assistant`: Procedimento que me guia passo a passo em cada comando do Git com Conventional Commits em português, sem automação destrutiva.
+  - **Workflows (`cloud/workflows/`):**
+    - `engineering-lifecycle.md`: Ciclo do requisito à documentação.
+    - `context-handoff.md`: Retomada de contexto e handoff seguro entre sessões.
 
-- contexto antes da execução;
-- especificação e planejamento antes do código;
-- revisão humana antes da aceitação de qualquer resultado.
+---
 
-## 2. OmniRoute como camada de orquestração
+## 2. Divisão do Trabalho
 
-O OmniRoute é utilizado como uma camada de roteamento entre diferentes provedores e modelos de IA. Em vez de depender exclusivamente de uma ferramenta ou fornecedor, o ambiente pode centralizar modelos de provedores como Anthropic, OpenAI, Google Gemini, GitHub Copilot e outros serviços compatíveis com a configuração adotada.
+| Parte do Projeto | Quem fez | Por quê |
+|---|---|---|
+| Inicialização Git, Branches e Conexão SSH | Ambos | Eu executei cada comando no terminal Linux para fixar o fluxo; o agente orientou a sequência e resolução do merge inicial. |
+| Análise do Desafio e PRD (`docs/prd.md`) | Ambos | O agente extraiu os requisitos do documento oficial e eu revisei o escopo (cadastro, listagem, remoção). |
+| Especificação Funcional e Técnica (`docs/spec.md`) | Ambos | O agente estruturou os critérios de aceite e contratos HTTP; eu validei a aderência às regras de negócio. |
+| Arquitetura de IA (Agents, Rules, Skills) | Ambos | Estruturamos os papéis colaborativos em conjunto, com auditoria de código e eliminação de suposições falsas. |
+| Estrutura de Pacotes Hexagonal (Fase 2) | Eu com mentoria do agente | O agente orientará o desenho dos limites (domain, application, adapters, infra); eu criarei e validarei os pacotes. |
+| Implementação das Classes e Entidades (Fase 2) | Eu com mentoria do agente | Eu escreverei o código compreendendo cada classe; o agente atuará orientando e revisando. |
+| Testes Automatizados (Fase 2) | Ambos | O Test Engineer derivará a matriz de cobertura; eu implementarei os testes com JUnit 5 e Mockito. |
+| Code Review e Ajustes (Fase 2) | Ambos | O Code Reviewer apontará eventuais violações de camadas; eu avaliarei e aplicarei as correções. |
 
-Essa abordagem permite selecionar diferentes modelos conforme a tarefa, alternar entre provedores disponíveis e utilizar mecanismos de fallback quando configurados. O ambiente de desenvolvimento pode acessar essa camada por ferramentas integradas, incluindo o IntelliJ IDEA, de acordo com a configuração local.
+---
 
-### Benefícios técnicos
+## 3. Como foi o fluxo
 
-- **Redução de dependência:** o desenvolvimento não fica operacionalmente limitado a um único provedor.
-- **Flexibilidade:** diferentes modelos podem ser escolhidos conforme a necessidade de raciocínio, geração, revisão ou explicação.
-- **Disponibilidade:** a alternância entre provedores pode reduzir interrupções causadas por limites, indisponibilidade ou falhas temporárias.
-- **Centralização:** as integrações podem ser administradas por uma camada comum, em vez de configurar cada ferramenta de forma isolada.
-- **Experimentação controlada:** modelos diferentes podem ser comparados para tarefas específicas sem mudar toda a organização do projeto.
+1. **Do PRD para a Spec:** Lemos integralmente o arquivo do desafio fornecido (`teste junior.md`), extraímos o problema de colaboradores em planilhas para `docs/prd.md` e detalhamos cada endpoint, regra de validação, erro esperado e critério de aceitação em `docs/spec.md`.
+2. **Da Spec para o Plano:** Antes de qualquer linha de código Java, definimos a infraestrutura de apoio com IA (`AGENTS.md`, `rules/`, `skills/`), garantindo que o agente tivesse limites claros e conhecesse a stack exigida.
+3. **Do Plano para a Implementação:** Dividimos a esteira em duas fases rígidas: Fase 1 (Infraestrutura de IA e Contexto) e Fase 2 (Arquitetura Hexagonal e Implementação). Nenhuma classe de software foi criada na Fase 1.
+4. **Critérios de Revisão e Aprovação:**
+   - Só aprovei mudanças que li, compreendi e verifiquei no diff.
+   - Rejeitei qualquer tentativa de "fazer tudo de uma vez" ou automatizar passos que eu desejava executar manualmente (ex: commits).
+   - Exigi que o agente declarasse a verdade sobre a ferramenta (sem inventar que o OmniRoute orquestra arquivos markdown).
 
-O OmniRoute amplia a flexibilidade e a disponibilidade operacional do ambiente, mas não cria tokens infinitos, não garante disponibilidade ilimitada e não elimina as limitações individuais de cada provedor.
+---
 
-### Limites e precisão técnica
+## 4. Decisões Técnicas
 
-A continuidade do trabalho não acontece automaticamente apenas porque os provedores estão conectados. O OmniRoute realiza o roteamento conforme sua implementação e configuração, mas o contexto técnico do projeto precisa estar disponível para o modelo que assumir a tarefa.
+| # | Decisão | O que o agente sugeriu | O que eu decidi | Por quê | Commit |
+|---|---|---|---|---|---|
+| 1 | Versão do Spring Boot | Notou Spring Boot 4.2.1 no POM inicial | Manter estritamente Spring Boot 3.x | O desafio exige expressamente 3.x; evitar riscos de incompatibilidade e cumprir o edital | `ce20d04` |
+| 2 | Quantidade de Agentes | Sugestão de múltiplos agentes (DevOps, DB, etc.) | Limitar a 3 agentes focados (Mentor, Reviewer, Test Engineer) | Evitar complexidade artificial; escopo júnior exige simplicidade e clareza | `ce20d04` |
+| 3 | Papel do OmniRoute | Documentar como camada de orquestração do projeto | Separar como serviço local de roteamento do ambiente | Transparência técnica: OmniRoute roteia modelos via terminal, mas a persistência do projeto está no Git | Pendente |
+| 4 | Fluxo de Git e Idioma | Sugestão inicial de commits automáticos em inglês | GitFlow manual (`main`/`develop`) com mensagens em português | Praticar os comandos no terminal Linux e padronizar o histórico do repositório em português | `ce20d04` |
+| 5 | Ordem de Implementação | Iniciar criando pacotes e classes de uma vez | Concluir e auditar a arquitetura de IA antes de qualquer pacote Java | "Spec antes do prompt" e isolamento de etapas de engenharia | `ce20d04` |
 
-Também é necessário diferenciar:
+---
 
-- funcionalidades fornecidas pelo OmniRoute;
-- configurações específicas do ambiente local;
-- capacidades da ferramenta de desenvolvimento utilizada;
-- processos criados para este projeto.
+## 5. Intervenções Humanas (Mínimo 3 documentadas)
 
-Não são versionadas chaves de API, tokens, senhas, arquivos de credenciais ou configurações sensíveis.
+### Intervenção 1 — Alinhamento da realidade do OmniRoute vs Arquitetura Documental
+- **O que o agente fez:** Escreveu textos sugerindo que o OmniRoute atuava como um orquestrador integrado aos arquivos markdown do projeto, como se o software roteasse automaticamente os agentes.
+- **Como percebi:** Li atentamente o texto gerado no diff e confrontei com a realidade da minha máquina (onde o OmniRoute roda no terminal local e fornece o proxy, sem ler arquivos markdown do projeto).
+- **Como corrigi:** Ordenei a reformulação imediata dos documentos para deixar explícito que o OmniRoute é um recurso local de roteamento do ambiente de desenvolvimento, enquanto os agentes e regras são documentações do repositório.
+- **O que mudei para não repetir:** Criei uma seção específica em `AI_USAGE.md` e `cloud/omniroute/README.md` delimitando o que é serviço local e o que é arquivo do projeto.
 
-Fonte pública de referência do OmniRoute:
+### Intervenção 2 — Divergência de versão do Spring Boot no POM
+- **O que o agente fez:** Durante a análise inicial, identificou que o `pom.xml` gerado pelo Initializr continha `<version>4.2.1</version>`.
+- **Como percebi:** Durante a revisão conjunta das dependências na análise preliminar.
+- **Como corrigi:** Registrei como pendência obrigatória o ajuste para Spring Boot 3.x antes de criar o código da aplicação, impedindo que o agente prosseguisse com versões fora do edital.
+- **O que mudei para não repetir:** Incluí a regra explícita em `AGENTS.md` e `CLOUD.md`: "Spring Boot 3.x obrigatório pelo desafio".
 
-- https://github.com/cheaper-inference/OmniRoute
+### Intervenção 3 — Recusa de Commits Automáticos e Padronização de Idioma
+- **O que o agente fez:** Sugeriu mensagens de commit em inglês e preparou para executar commits diretamente pelo terminal.
+- **Como percebi:** Ao ler a resposta com a sugestão de mensagem em inglês e comandos compostos.
+- **Como corrigi:** Interrompi a execução, determinei que todos os commits seriam digitados manualmente por mim passo a passo, e estabeleci que as mensagens seguiriam Conventional Commits em português.
+- **O que mudei para não repetir:** Atualizei a skill `git-commit-assistant` para proibir categoricamente a execução automática de comandos Git pela IA.
 
-## 3. Arquitetura de trabalho com IA
+---
 
-A arquitetura de IA do projeto organiza conhecimento, responsabilidades e procedimentos em componentes versionados:
+## 6. Prompts
 
+### Prompts que funcionaram bem:
+
+#### Prompt 1 — Auditoria honesta de automação
 ```text
-CLOUD.md
-PROJECT_STATUS.md
-AI_USAGE.md
-        │
-        ├── cloud/agents/       papéis especializados
-        ├── cloud/rules/        restrições e padrões
-        ├── cloud/skills/       procedimentos reutilizáveis
-        ├── cloud/workflows/    fluxos de trabalho
-        └── cloud/omniroute/    referência da integração
+Quero que você faça uma auditoria final da nossa arquitetura de IA antes de realizarmos o commit na branch develop.
+Analise os seguintes pontos:
+1. Skills: confirme se são descobertas e utilizadas automaticamente ou se dependem de instrução.
+2. Workflows: verifique se estão conectados aos agentes.
+3. Não invente testes ou confirme funcionalidades sem evidências.
+Ao final, quero uma conclusão sincera: nossa arquitetura está pronta para ser versionada?
 ```
+*Por que funcionou:* O prompt proibiu expressamente a alucinação ("não invente testes sem evidências"), forçando o modelo a admitir com clareza a diferença entre uma integração executável e um catálogo declarativo em Markdown.
 
-Esses componentes não fazem parte da arquitetura executável da API. Eles formam a infraestrutura de desenvolvimento assistido por IA e ajudam os modelos a trabalhar dentro dos limites técnicos definidos para o projeto.
-
-### Agentes especializados
-
-- **Mentor de Engenharia:** orienta o raciocínio, explica Java, Spring, DDD, SOLID, arquitetura Hexagonal e testes. Deve fazer perguntas e evitar entregar uma implementação completa sem participação do desenvolvedor.
-- **Code Reviewer:** avalia diffs, qualidade, legibilidade, acoplamento, dependências entre camadas, manutenibilidade e aderência à arquitetura.
-- **Test Engineer:** deriva cenários dos requisitos, define critérios de aceitação, avalia testes unitários e de integração e identifica cobertura comportamental ausente.
-
-Cada agente possui objetivo, contexto obrigatório, limites de atuação e critérios de qualidade próprios.
-
-### Rules
-
-As rules definem restrições estáveis para evitar decisões inconsistentes, incluindo:
-
-- fluxo de trabalho;
-- limites da Arquitetura Hexagonal;
-- padrões de código;
-- estratégia de testes;
-- práticas básicas de segurança.
-
-### Skills
-
-As skills descrevem procedimentos reutilizáveis, como:
-
-- pesquisa em documentação oficial;
-- análise de decisões técnicas;
-- orientação manual para commits com Conventional Commits.
-
-Uma skill não substitui um agente. Ela fornece um procedimento que pode ser utilizado por diferentes agentes e em diferentes etapas.
-
-### Workflows
-
-Os workflows organizam atividades recorrentes, como:
-
-- análise, especificação, implementação, testes, revisão e documentação;
-- retomada do trabalho e transferência de contexto entre sessões.
-
-## 4. Esteira de engenharia
-
-O desenvolvimento segue um fluxo incremental:
-
+#### Prompt 2 — Isolamento da Fase de IA vs Fase de Pacotes
 ```text
-análise de requisitos
-        ↓
-especificação e critérios de aceitação
-        ↓
-planejamento e análise de alternativas
-        ↓
-implementação colaborativa
-        ↓
-testes e validação
-        ↓
-code review e revisão arquitetural
-        ↓
-documentação e atualização do status
+Antes de encerrarmos a arquitetura de IA, faça uma última análise objetiva:
+O que ainda podemos implementar agora, sem depender da estrutura de pacotes do software, de classes ou de funcionalidades que ainda não existem?
+Depois desse commit, iniciaremos a arquitetura do software, começando exclusivamente pela criação e organização dos pacotes da Arquitetura Hexagonal. Não crie classes ainda.
 ```
+*Por que funcionou:* Delimitou uma fronteira de escopo clara, impedindo que o modelo gerasse código Java prematuro antes do planejamento dos pacotes.
 
-### Análise
+### Prompt que não funcionou bem e o aprendizado:
 
-Os requisitos, regras de negócio, critérios de aceite e arquivos afetados são analisados antes da implementação. Requisitos obrigatórios são diferenciados de melhorias opcionais.
+#### Prompt inicial sobre acionamento automático de Skills
+```text
+Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar, sem que eu precise pedir individualmente.
+```
+*O que aprendi:* Arquivos Markdown não possuem motor de execução próprio. Pedir "automação" sem um orquestrador executável levou o modelo a tentar embelezar a descrição. Aprendi que é fundamental especificar o mecanismo esperado (ex: roteamento via `AGENTS.md`) e exigir que o modelo aponte as limitações da ferramenta em vez de prometer automação mágica.
 
-### Planejamento
+---
 
-Decisões relevantes são discutidas considerando compatibilidade com os requisitos, impacto arquitetural, complexidade, manutenibilidade, segurança, testes e benefício real para o desafio.
+## 7. Como verifiquei o código e as documentações geradas
 
-### Implementação
+- Inspeção visual de cada arquivo criado via IntelliJ IDEA e terminal Linux.
+- Análise de consistência e referências cruzadas entre `AGENTS.md`, `cloud/README.md`, `cloud/agents/` e `cloud/skills/`.
+- Verificação de formatação e ausência de problemas de whitespace com `git diff --check`.
+- Verificação do status de versionamento com `git status` e `git diff --cached --stat`.
+- Validação estrita contra os requisitos do edital (`teste junior.md`).
 
-As mudanças são pequenas e explicáveis. A IA pode sugerir código, orientar a implementação ou ajudar a investigar um problema, mas o desenvolvedor participa da construção e precisa compreender o resultado antes de aceitá-lo.
+---
 
-### Testes
+## 8. O que eu não deleguei ao agente, e por quê
 
-Os testes são planejados a partir dos critérios de aceitação e das regras de negócio. A análise considera comportamento, cenários negativos, validações, persistência e limites entre componentes.
+- **Digitação e execução de comandos Git:** Fiz questão de digitar cada comando (`git status`, `git add`, `git commit`, `git push`) no meu terminal Linux para consolidar o aprendizado prático de GitFlow.
+- **Tomada de decisão arquitetural:** O agente apresentou alternativas e prós/contras, mas a decisão final (ex: adotar 3 agentes, manter Spring Boot 3.x, usar Hexagonal) foi minha.
+- **Validação de escopo:** Não permiti que o agente adicionasse bibliotecas ou funcionalidades fora de escopo (como Spring Boot Admin ou múltiplos módulos Maven desnecessários).
 
-### Revisão
+---
 
-O resultado é revisado por leitura do código, análise do diff, execução de testes e avaliação dos limites arquiteturais. Uma resposta plausível ou uma suíte verde não é considerada suficiente sem revisão humana.
+## 9. Números (Etapa 1 — Arquitetura de IA)
 
-### Documentação
+- **Tempo total aproximado nesta etapa:** ~4 horas de análise, desenho e refinamento documental.
+- **% estimada de documentação escrita com apoio do agente:** ~85% (estruturação textual colaborativa, com 100% de revisão e validação humana).
+- **% estimada de código Java da aplicação escrito pelo agente:** 0% (iniciará na Fase 2).
 
-Decisões relevantes, intervenções, fontes consultadas e estado do projeto são documentados para preservar rastreabilidade e facilitar a retomada.
+---
 
-## 5. Persistência e continuidade de contexto
+## 10. O que eu faria diferente
 
-A continuidade entre diferentes sessões, modelos e provedores é obtida principalmente por documentação versionada no repositório, e não por uma memória compartilhada entre conversas.
-
-### Fontes persistentes
-
-- `CLOUD.md`: contexto técnico, requisitos principais, arquitetura planejada e decisões pendentes.
-- `PROJECT_STATUS.md`: etapa atual, atividades concluídas, problemas conhecidos e próximo passo exato.
-- `AI_USAGE.md`: metodologia de utilização da IA e limites do ambiente.
-- `cloud/agents/`: responsabilidades e limites dos agentes.
-- `cloud/rules/`: padrões e restrições aplicáveis.
-- `cloud/skills/`: procedimentos reutilizáveis.
-- `cloud/workflows/`: sequência operacional das atividades.
-- Histórico Git: registro das alterações aceitas no projeto.
-
-Ao iniciar uma sessão, o agente deve ler primeiro o status, o contexto e os documentos relevantes à tarefa. Em seguida, deve verificar o estado real do código e do Git antes de continuar.
-
-Ao concluir uma etapa, o status deve registrar o que foi feito, os arquivos afetados, os problemas encontrados, as decisões tomadas e o próximo passo específico.
-
-A documentação não substitui a análise do código. Uma nova IA deve validar o estado do repositório, pois arquivos podem estar desatualizados, incompletos ou em revisão.
-
-## 6. Documentação oficial como fonte de conhecimento
-
-Os agentes devem priorizar documentação oficial e compatível com as versões efetivamente utilizadas no projeto:
-
-- Java: https://docs.oracle.com/en/java/
-- Spring Boot: https://docs.spring.io/spring-boot/index.html
-- Spring Framework: https://docs.spring.io/spring-framework/reference/
-
-Também devem ser consultadas as fontes oficiais de bibliotecas adicionais quando forem adotadas.
-
-O procedimento de pesquisa deve:
-
-1. identificar a versão real no projeto;
-2. localizar a API ou comportamento específico;
-3. consultar a documentação compatível;
-4. registrar a fonte relevante;
-5. declarar incertezas ou limitações de verificação.
-
-Blogs, fóruns e exemplos de terceiros podem complementar a investigação, mas não devem ser apresentados como documentação oficial. APIs ou compatibilidades não verificadas não devem ser afirmadas como fatos.
-
-## 7. Supervisão humana e responsabilidades
-
-O desenvolvedor continua responsável por:
-
-- tomar decisões arquiteturais;
-- aprovar planos e alterações;
-- escrever e compreender o código;
-- revisar respostas e diffs;
-- validar testes e resultados;
-- avaliar dependências e segurança;
-- registrar decisões e intervenções;
-- executar commits e pushes manualmente.
-
-A IA não deve executar commits, pushes, merges, rebases ou alterações relevantes sem autorização explícita.
-
-A utilização consciente da IA inclui rejeitar sugestões inadequadas, corrigir resultados incorretos e registrar intervenções significativas. O objetivo é demonstrar discernimento técnico, não sugerir que o agente acertou tudo de primeira.
-
-## 8. Registro de uso e transparência
-
-Este documento será atualizado conforme o fluxo real evoluir. Serão registrados, quando relevantes:
-
-- provedores e modelos efetivamente utilizados;
-- motivo da escolha de uma ferramenta;
-- prompts reutilizáveis;
-- decisões apoiadas pela IA;
-- erros identificados;
-- intervenções humanas;
-- forma de validação dos resultados.
-
-Não serão inventados resultados, sessões ou capacidades. O uso de IA será descrito de forma compatível com o que foi realmente configurado e verificado no ambiente.
-
-## 9. Síntese
-
-A proposta deste projeto não é apenas utilizar IA para produzir código. É estruturar um ambiente de engenharia assistida por IA no qual:
-
-- diferentes modelos podem ser orquestrados por uma camada comum;
-- agentes possuem responsabilidades especializadas;
-- skills e workflows tornam procedimentos reutilizáveis;
-- rules preservam padrões e limites arquiteturais;
-- o contexto técnico é persistido no repositório;
-- decisões e progresso são rastreáveis;
-- o desenvolvedor mantém a supervisão, a validação e a responsabilidade final.
-
-Essa abordagem combina flexibilidade de múltiplos provedores com práticas tradicionais de engenharia: especificação, revisão, testes, documentação e controle de versão.
+- Teria configurado o Spring Boot 3.x logo no Spring Initializr para evitar ter que ajustar o `pom.xml` posteriormente.
+- Teria definido a separação entre OmniRoute (ferramenta local) e repositório logo no primeiro prompt, evitando refações na documentação explicativa.

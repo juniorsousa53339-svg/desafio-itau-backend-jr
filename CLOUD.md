@@ -1,92 +1,65 @@
-# Contexto do projeto
+# Contexto do Projeto (`CLOUD.md`)
 
 ## Identificação
 
-- Projeto: Employee API
-- Desafio: teste técnico para Engenheiro de Software Júnior do Banco Itaú
-- Repositório: `desafio-itau-backend-jr`
-- Branch de desenvolvimento: `develop`
-- Branch estável: `main`
+- **Projeto:** Employee API (`employee-api`)
+- **Desafio:** Teste Técnico para Engenheiro(a) de Software Júnior do Banco Itaú
+- **Repositório:** `desafio-itau-backend-jr`
+- **Branch de desenvolvimento:** `develop`
+- **Branch estável:** `main`
 
 ## Objetivo
 
-Construir uma API interna para cadastrar, listar e remover colaboradores, demonstrando boas práticas de engenharia de software, DDD, SOLID, testes automatizados, documentação e execução containerizada.
+Construir uma API RESTful interna para cadastrar, listar e remover colaboradores, demonstrando boas práticas de engenharia de software, DDD, SOLID, Arquitetura Hexagonal, testes automatizados, documentação com Swagger e execução containerizada com Docker.
 
-## Estado atual
+## Estado Atual do Projeto
 
-O projeto está no esqueleto inicial gerado pelo Spring Boot. A API de colaboradores ainda não foi implementada.
+- **Fase 1 (Arquitetura e Infraestrutura de IA):** Concluída e auditada.
+  - Contexto central, diário oficial `AI_USAGE.md` (10 seções do desafio) e `AGENTS.md` completos.
+  - Agentes especializados (`mentor`, `code-reviewer`, `test-engineer`), rules e skills estruturados em `cloud/`.
+  - Prompts reutilizáveis catalogados em `cloud/prompts/`.
+  - `README.md`, `docs/prd.md` e `docs/spec.md` disponíveis.
+- **Fase 2 (Arquitetura de Software e Implementação):** Pronta para iniciar em nova sessão, começando pelo planejamento e criação exclusiva dos pacotes da Arquitetura Hexagonal.
 
-A infraestrutura de contexto da IA está sendo criada antes da implementação da aplicação.
-
-## Requisitos principais
+## Requisitos Principais
 
 - Java 17 ou superior.
-- Spring Boot 3.x, conforme o desafio.
-- JPA com H2 ou PostgreSQL.
-- Bean Validation.
-- Swagger/OpenAPI.
-- Execução via Docker.
-- Endpoints `GET /employees`, `POST /employees` e `DELETE /employees/{id}`.
-- Nome, e-mail e departamento obrigatórios.
-- E-mail válido e único.
-- Testes unitários cobrindo as regras de negócio e critérios de aceite.
-- Arquitetura DDD com Clean ou Hexagonal Architecture.
-- `README.md`, `AI_USAGE.md`, arquivo de contexto e documentação da especificação.
+- Spring Boot 3.x (obrigatório pelo edital do desafio).
+- JPA com PostgreSQL (produção/Docker) e H2 (testes).
+- Bean Validation (`jakarta.validation`).
+- Swagger/OpenAPI interativo.
+- Execução containerizada via Docker / Docker Compose.
+- Endpoints: `GET /employees`, `POST /employees` e `DELETE /employees/{id}`.
+- Campos obrigatórios: `name`, `email` e `department`.
+- E-mail válido e estritamente único.
+- Testes unitários com JUnit 5 e Mockito cobrindo regras de negócio e critérios de aceitação.
+- Arquitetura DDD com Arquitetura Hexagonal (Ports & Adapters).
+- `README.md`, `AI_USAGE.md`, `AGENTS.md`, `docs/prd.md` e `docs/spec.md`.
 
-## Arquitetura planejada da aplicação
+## Arquitetura Planejada da Aplicação (Hexagonal)
 
-A aplicação deverá utilizar Arquitetura Hexagonal de forma proporcional ao escopo:
+A aplicação utilizará Arquitetura Hexagonal de forma proporcional e enxuta:
 
-- `domain`: regras e comportamento do negócio.
-- `application`: casos de uso e portas.
-- `adapters`: entrada HTTP, DTOs e tratamento de respostas.
-- `infrastructure`: persistência, configurações e integrações técnicas.
+- **`domain`:** Entidade rica `Employee`, invariantes e regras de negócio puras (isoladas de Spring e JPA).
+- **`application`:** Casos de uso e portas (interfaces) de entrada e saída.
+- **`adapters.in.web`:** Controllers REST, DTOs de entrada e saída, tratamento global de erros.
+- **`adapters.out.persistence`:** Entidades JPA, repositórios Spring Data e adaptadores de banco de dados.
 
-O domínio não deverá depender de Spring MVC, JPA ou detalhes de infraestrutura.
+## Camada de Roteamento Local (OmniRoute)
 
-## Arquitetura de trabalho com IA
+O OmniRoute é um serviço local utilizado como recurso adicional do ambiente de desenvolvimento (iniciado no terminal via `OmniRoute` e monitorado via dashboard). Ele funciona como proxy entre a interface `claude` e diferentes provedores/modelos.
 
-A IA será utilizada como parceira de engenharia, não como substituta da decisão humana.
+Ele não se confunde nem se integra internamente aos arquivos markdown do repositório: o roteamento de tarefas, agentes e regras reside no repositório versionado (`AGENTS.md`, `cloud/`).
 
-O fluxo será:
+## Fontes Técnicas Oficiais
 
-```text
-análise → especificação → planejamento → implementação colaborativa
-→ testes → revisão → documentação → atualização do status
-```
-
-A arquitetura de IA será organizada progressivamente com contexto, regras, agentes e skills. Os agentes não são componentes da API e não devem ser misturados aos pacotes da aplicação.
-
-## Uso do OmniRoute
-
-O OmniRoute será tratado como uma camada externa de roteamento entre provedores e modelos configurados pelo desenvolvedor. Ele pode contribuir para flexibilidade, disponibilidade e fallback conforme a configuração do ambiente.
-
-A continuidade do projeto não será atribuída automaticamente ao OmniRoute. Ela dependerá dos arquivos versionados, do histórico Git, das regras do projeto e da capacidade do agente de consultar esses arquivos. Tokens e disponibilidade não são infinitos.
-
-Nenhuma chave, token ou configuração sensível deve ser versionada.
-
-## Fontes técnicas prioritárias
-
-Os agentes deverão priorizar documentação oficial compatível com as versões utilizadas:
-
+Os agentes devem consultar estritamente:
 - Java: https://docs.oracle.com/en/java/
 - Spring Boot: https://docs.spring.io/spring-boot/index.html
 - Spring Framework: https://docs.spring.io/spring-framework/reference/
 
-Fontes complementares devem ser identificadas como complementares. Quando a compatibilidade de versão não for verificada, a resposta deve declarar a incerteza.
+## Próximos Passos (Fase 2)
 
-## Decisões pendentes
-
-- Confirmar e ajustar a versão do Spring Boot para uma versão 3.x compatível com o desafio.
-- Definir H2 para testes, PostgreSQL para execução principal ou outra estratégia justificada.
-- Revisar e manter a estrutura de `cloud/agents/`, `cloud/rules/` e `cloud/skills/` conforme o fluxo evoluir.
-- Definir a especificação funcional e técnica antes da implementação da API.
-
-## Regras de colaboração
-
-- Analisar antes de implementar.
-- Discutir decisões relevantes e seus trade-offs.
-- Não modificar arquivos sem autorização explícita do desenvolvedor.
-- Não fazer commits automaticamente.
-- Preferir mudanças pequenas, verificáveis e explicáveis.
-- Atualizar este contexto e `PROJECT_STATUS.md` após etapas relevantes.
+1. Ajustar a versão do Spring Boot para 3.x no `pom.xml`.
+2. Desenhar e criar exclusivamente a estrutura de pacotes da Arquitetura Hexagonal.
+3. Validar a organização dos pacotes antes de iniciar a implementação das classes.

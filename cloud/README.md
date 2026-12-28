@@ -29,7 +29,7 @@ resultado, validação e atualização do PROJECT_STATUS.md
 | Ciclo de engenharia | `workflows/engineering-lifecycle.md` | Organizar uma mudança completa |
 | Transferência de contexto | `workflows/context-handoff.md` | Retomar e entregar contexto |
 | Rules | `rules/` | Restringir decisões e padrões |
-| OmniRoute | `omniroute/README.md` | Documentar a camada externa de roteamento |
+| OmniRoute | `omniroute/README.md` | Documentar o serviço local de roteamento, separado dos componentes do repositório |
 
 ## Integração por tarefa
 
@@ -43,6 +43,6 @@ resultado, validação e atualização do PROJECT_STATUS.md
 
 ## Limitação de automação
 
-O catálogo e os arquivos são uma integração declarativa. Eles permitem roteamento automático somente quando a ferramenta de agente carrega `AGENTS.md` e segue instruções de arquivos do projeto.
+O catálogo e os arquivos são uma integração declarativa. Eles permitem roteamento de instruções somente quando a ferramenta de IA carrega `AGENTS.md` e segue os arquivos do projeto.
 
-Nenhum componente Markdown executa outro componente sozinho. OmniRoute também não é tratado como executor de Skills ou Workflows. Quando a ferramenta não oferecer descoberta automática, o agente deve usar este catálogo como protocolo de consulta.
+Nenhum componente Markdown executa outro componente sozinho. O OmniRoute é um serviço local separado e não executa Agents, Skills ou Workflows. Quando a ferramenta não oferecer descoberta automática, o agente deve usar este catálogo como protocolo de consulta manual.
