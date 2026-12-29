@@ -105,6 +105,10 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!-- Work around a cgroup-v2 detection failure in older Java 17 runtimes. -->
+					<jvmArguments>-XX:-UseContainerSupport</jvmArguments>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.jacoco</groupId>

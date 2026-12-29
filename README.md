@@ -66,7 +66,12 @@ Selecione explicitamente o perfil `h2` para habilitar o console e Swagger UI:
 ```bash
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
+O objetivo `spring-boot:run` desativa a detecção de containers somente na JVM da aplicação (`-XX:-UseContainerSupport`) para contornar uma falha de leitura de cgroups v2 observada no Oracle JDK 17.0.2. Isso desativa a detecção de limites e métricas de recursos do container nessa execução local; a compilação continua direcionada ao Java 17. Em Docker, a aplicação usa a JVM da imagem e não recebe essa opção.
+
 A aplicação usa H2 em memória. A API estará acessível em `http://localhost:8080`; sem perfil `h2`, o banco continua sendo H2, mas o console e a documentação interativa permanecem desabilitados.
+
+### IntelliJ IDEA
+Recarregue o projeto pelo painel Maven para sincronizar as dependências e resolver as anotações Spring. Configure um JDK 17+ como **Project SDK** e também como **JRE do Maven Runner**. Se iniciar pela configuração Spring Boot da IDE usando o Oracle JDK 17.0.2 e ocorrer novamente a falha de cgroups, adicione `-XX:-UseContainerSupport` em **Run/Debug Configurations → VM options**, ou selecione um JDK mais recente.
 
 Os dados do H2 são reiniciados quando a aplicação encerra e não persistem entre execuções. O processo Java/container usa Eclipse Temurin; OpenJ9 não está configurado neste projeto.
 
