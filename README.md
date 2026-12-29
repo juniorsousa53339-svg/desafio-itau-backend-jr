@@ -9,7 +9,7 @@ Este projeto faz parte do Desafio Técnico para Engenheiro(a) de Software Júnio
 ## 🛠️ Tecnologias e Ferramentas
 
 - **Linguagem:** Java 17+
-- **Framework:** Spring Boot 3.x
+- **Framework:** Spring Boot 4.2.1
 - **Persistência:** Spring Data JPA / Hibernate
 - **Banco de Dados:** PostgreSQL (produção/Docker) / H2 (testes)
 - **Migrações:** Flyway Database Migration
@@ -26,7 +26,7 @@ Este projeto faz parte do Desafio Técnico para Engenheiro(a) de Software Júnio
 A aplicação foi estruturada seguindo a Arquitetura Hexagonal para isolar as regras de negócio de detalhes de infraestrutura e frameworks:
 
 - **`domain`:** Núcleo de negócio. Entidade rica `Employee`, Value Objects e regras invariantes (sem anotações de framework).
-- **`application`:** Casos de uso (`CreateEmployeeUseCase`, `ListEmployeesUseCase`, `DeleteEmployeeUseCase`) e interfaces de portas de entrada e saída.
+- **`application`:** Casos de uso de criação, listagem, atualização por PUT/PATCH e remoção, além das interfaces de portas de entrada e saída.
 - **`adapters.in.web`:** Adaptadores de entrada HTTP/REST, DTOs de request/response e tratamento global de exceções.
 - **`adapters.out.persistence`:** Adaptadores de persistência com entidades JPA, repositórios Spring Data e implementação da porta de persistência.
 

@@ -21,13 +21,14 @@ Disponibilizar uma API interna para cadastrar, listar e remover colaboradores, s
 
 - Cadastro de colaborador.
 - Listagem de colaboradores.
+- Atualização integral de colaborador (PUT).
+- Atualização parcial de colaborador (PATCH).
 - Remoção de colaborador.
 
 ## Fora de escopo
 
-- Autenticação.
+- Autenticação e controle de acesso.
 - Departamento como entidade própria.
-- Edição de colaborador.
 
 ## Regras de negócio
 
@@ -41,6 +42,8 @@ Disponibilizar uma API interna para cadastrar, listar e remover colaboradores, s
 |---|---|---|
 | GET | `/employees` | Listar colaboradores |
 | POST | `/employees` | Cadastrar colaborador |
+| PUT | `/employees/{id}` | Atualizar colaborador integralmente |
+| PATCH | `/employees/{id}` | Atualizar colaborador parcialmente |
 | DELETE | `/employees/{id}` | Remover colaborador |
 
 ## Modelo Employee
@@ -56,7 +59,7 @@ A API deve ser documentada com Swagger/OpenAPI, testada e executável via Docker
 ## Restrições tecnológicas
 
 - Java 17 ou superior.
-- Spring Boot 3.x.
+- Spring Boot 4.2.1 (versão estável mais atual gerada pelo Spring Initializr).
 - JPA com H2 ou PostgreSQL.
 - Bean Validation.
 - Swagger/OpenAPI.

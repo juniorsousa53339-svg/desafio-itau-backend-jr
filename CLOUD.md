@@ -24,12 +24,12 @@ Construir uma API RESTful interna para cadastrar, listar e remover colaboradores
 ## Requisitos Principais
 
 - Java 17 ou superior.
-- Spring Boot 3.x (obrigatório pelo edital do desafio).
+- Spring Boot 4.2.1 (versão estável oficial do Spring Initializr do projeto).
 - JPA com PostgreSQL (produção/Docker) e H2 (testes).
 - Bean Validation (`jakarta.validation`).
 - Swagger/OpenAPI interativo.
 - Execução containerizada via Docker / Docker Compose.
-- Endpoints: `GET /employees`, `POST /employees` e `DELETE /employees/{id}`.
+- Endpoints: `GET /employees`, `POST /employees`, `PUT /employees/{id}`, `PATCH /employees/{id}` e `DELETE /employees/{id}`.
 - Campos obrigatórios: `name`, `email` e `department`.
 - E-mail válido e estritamente único.
 - Testes unitários com JUnit 5 e Mockito cobrindo regras de negócio e critérios de aceitação.
@@ -60,6 +60,6 @@ Os agentes devem consultar estritamente:
 
 ## Próximos Passos (Fase 2)
 
-1. Ajustar a versão do Spring Boot para 3.x no `pom.xml`.
+1. Manter e validar a versão do Spring Boot 4.2.1 no `pom.xml`.
 2. Desenhar e criar exclusivamente a estrutura de pacotes da Arquitetura Hexagonal.
 3. Validar a organização dos pacotes antes de iniciar a implementação das classes.

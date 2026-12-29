@@ -2,7 +2,7 @@
 
 ## Objetivo do Projeto
 
-Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técnico de Engenheiro(a) de Software Júnior do Banco Itaú, aplicando Java 17, Spring Boot 3.x, Arquitetura Hexagonal, DDD, SOLID, testes automatizados comportamentais, OpenAPI/Swagger e Docker.
+Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técnico de Engenheiro(a) de Software Júnior do Banco Itaú, aplicando Java 17, Spring Boot 4.2.1, Arquitetura Hexagonal, DDD, SOLID, testes automatizados comportamentais, OpenAPI/Swagger e Docker.
 
 ---
 
@@ -33,14 +33,14 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 - Toda a infraestrutura documental de IA, regras, skills, workflows, prompts, spec e README.
 
 ### 2. O que depende diretamente da implementação do software (Fase 2):
-- [ ] Ajustar versão do Spring Boot no `pom.xml` para 3.x.
-- [ ] Desenhar e criar os pacotes da Arquitetura Hexagonal (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
+- [x] Manter Spring Boot 4.2.1 no `pom.xml`, conforme decisão aprovada.
+- [x] Desenhar e criar os pacotes da Arquitetura Hexagonal (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
 - [ ] Implementar Entidade rica `Employee` e Value Object de e-mail no domínio.
-- [ ] Implementar Portas e Casos de Uso (`CreateEmployee`, `ListEmployees`, `DeleteEmployee`).
+- [ ] Implementar Portas e Casos de Uso (`Create`, `List`, `Update`, `Patch` e `DeleteEmployee`). A estrutura já foi criada.
 - [ ] Implementar Controllers REST e DTOs com validação Bean Validation.
 - [ ] Implementar Adaptadores JPA com PostgreSQL e migrações Flyway.
 - [ ] Implementar testes unitários (JUnit 5 + Mockito) cobrindo todos os critérios de aceitação.
-- [ ] Criar `Dockerfile` e `docker-compose.yml`.
+- [x] Criar estrutura arquitetural de `Dockerfile`, `docker-compose.yml` e CI.
 
 ### 3. O que só poderá ser finalizado no encerramento do projeto (Fase 3):
 - [ ] Preenchimento final dos números de tempo e % de código gerado no `AI_USAGE.md`.
@@ -54,7 +54,7 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 ## Decisões Arquiteturais Registradas
 
 1. **GitFlow:** Branches `main` (produção/estável) e `develop` (desenvolvimento ativo). Commits manuais com mensagens em português seguindo Conventional Commits.
-2. **Spring Boot:** Estritamente versão 3.x (exigência formal do edital).
+2. **Spring Boot:** versão 4.2.1, conforme decisão aprovada para o projeto.
 3. **Arquitetura de Software:** Arquitetura Hexagonal (Ports & Adapters) proporcional e enxuta, com domínio isolado de anotações de frameworks.
 4. **Camada de IA:** 3 agentes focados (Mentor, Reviewer, Test Engineer), 3 skills reutilizáveis e prompts padronizados, com total transparência e supervisão humana.
 5. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
@@ -63,16 +63,16 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 
 ## Última Atividade Realizada
 
-Finalização e auditoria completa da Etapa 1 (Arquitetura e Infraestrutura de IA), com a criação do `README.md`, `docs/prd.md`, `docs/spec.md`, catálogo de prompts em `cloud/prompts/`, expansão completa do `AGENTS.md`, preenchimento das 10 seções do `AI_USAGE.md` e mapeamento de pendências futuras.
+Estrutura arquitetural criada em `domain`, `application`, `adapters` e `infrastructure`. A classe principal foi restaurada em `src/main/java`. Docker, Docker Compose, CI, perfis, Testcontainers, Jacoco e esqueletos de testes foram preparados. `./mvnw clean compile`, `./mvnw test-compile` e `./mvnw clean test` concluíram com sucesso nesta etapa.
 
 ---
 
 ## 🎯 Próximo Passo Exato (Para Início da Nova Sessão)
 
-> **Iniciar a Fase 2 (Arquitetura de Software):**
-> 1. Ajustar a versão do Spring Boot no `pom.xml` para 3.x.
-> 2. Desenhar e criar **exclusivamente a estrutura de pacotes da Arquitetura Hexagonal** (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
-> 3. **Não criar classes, entidades ou interfaces antecipadamente.** Validar e aprovar a estrutura de pacotes antes de qualquer implementação de funcionalidade.
+> **Próxima fase: implementar a lógica de negócio:**
+> 1. Implementar a entidade rica e os invariantes de domínio.
+> 2. Implementar os casos de uso e os adaptadores JPA.
+> 3. Implementar os endpoints HTTP, o handler de exceções e os testes comportamentais.
 
 ---
 

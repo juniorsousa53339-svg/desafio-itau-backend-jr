@@ -7,7 +7,7 @@ Este arquivo é o ponto de entrada principal do projeto para agentes de IA (Clau
 ## 1. Stack e Versões do Projeto
 
 - **Linguagem:** Java 17+
-- **Framework:** Spring Boot 3.x (obrigatório pelo desafio; versão inicial a alinhar no `pom.xml`)
+- **Framework:** Spring Boot 4.2.1 (versão estável oficial do Spring Initializr do projeto)
 - **Persistência:** Spring Data JPA com PostgreSQL (produção/Docker) e Flyway migrations
 - **Validação:** Bean Validation (`jakarta.validation`)
 - **Documentação da API:** Springdoc OpenAPI / Swagger UI

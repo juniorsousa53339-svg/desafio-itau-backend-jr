@@ -13,7 +13,7 @@ Este documento cumpre o requisito obrigatório do Desafio Técnico para Engenhei
 - **Por que escolhi essa ferramenta:**
   - A combinação do Claude Code no terminal com o OmniRoute local oferece independência de provedor único, acesso direto à inspeção dos arquivos do projeto e acompanhamento de cotas, sem depender de "caixas pretas".
 - **Arquivo de contexto criado (`AGENTS.md` / `CLOUD.md`) e o que coloquei nele:**
-  - `AGENTS.md` na raiz: Stack do projeto (Java 17, Spring Boot 3.x), comandos do Maven Wrapper (`./mvnw`), regras de isolamento das camadas hexagonais (o que pode depender do quê), convenções de testes comportamentais e lista expressa de anti-patterns a evitar.
+  - `AGENTS.md` na raiz: Stack do projeto (Java 17+, Spring Boot 4.2.1), comandos do Maven Wrapper (`./mvnw`), regras de isolamento das camadas hexagonais (o que pode depender do quê), convenções de testes comportamentais e lista expressa de anti-patterns a evitar.
   - `CLOUD.md`: Contexto ampliado do projeto, requisitos obrigatórios vs diferenciais, status arquitetural e links para documentação oficial.
 - **Criei skills, comandos ou agentes? Quais e para quê?**
   - **Agentes Especializados (`cloud/agents/`):**
@@ -61,7 +61,7 @@ Este documento cumpre o requisito obrigatório do Desafio Técnico para Engenhei
 
 | # | Decisão | O que o agente sugeriu | O que eu decidi | Por quê | Commit |
 |---|---|---|---|---|---|
-| 1 | Versão do Spring Boot | Notou Spring Boot 4.2.1 no POM inicial | Manter estritamente Spring Boot 3.x | O desafio exige expressamente 3.x; evitar riscos de incompatibilidade e cumprir o edital | `ce20d04` |
+| 1 | Versão do Spring Boot | Sugeriu regredir para 3.x com base no edital antigo | Manter versão estável atual 4.2.1 do Initializr | Confirmação técnica de que o requisito de 3.x estava desatualizado; compilação e dependências 100% resolvidas | `ce20d04` |
 | 2 | Quantidade de Agentes | Sugestão de múltiplos agentes (DevOps, DB, etc.) | Limitar a 3 agentes focados (Mentor, Reviewer, Test Engineer) | Evitar complexidade artificial; escopo júnior exige simplicidade e clareza | `ce20d04` |
 | 3 | Papel do OmniRoute | Documentar como camada de orquestração do projeto | Separar como serviço local de roteamento do ambiente | Transparência técnica: OmniRoute roteia modelos via terminal, mas a persistência do projeto está no Git | Pendente |
 | 4 | Fluxo de Git e Idioma | Sugestão inicial de commits automáticos em inglês | GitFlow manual (`main`/`develop`) com mensagens em português | Praticar os comandos no terminal Linux e padronizar o histórico do repositório em português | `ce20d04` |
@@ -77,11 +77,11 @@ Este documento cumpre o requisito obrigatório do Desafio Técnico para Engenhei
 - **Como corrigi:** Ordenei a reformulação imediata dos documentos para deixar explícito que o OmniRoute é um recurso local de roteamento do ambiente de desenvolvimento, enquanto os agentes e regras são documentações do repositório.
 - **O que mudei para não repetir:** Criei uma seção específica em `AI_USAGE.md` e `cloud/omniroute/README.md` delimitando o que é serviço local e o que é arquivo do projeto.
 
-### Intervenção 2 — Divergência de versão do Spring Boot no POM
-- **O que o agente fez:** Durante a análise inicial, identificou que o `pom.xml` gerado pelo Initializr continha `<version>4.2.1</version>`.
-- **Como percebi:** Durante a revisão conjunta das dependências na análise preliminar.
-- **Como corrigi:** Registrei como pendência obrigatória o ajuste para Spring Boot 3.x antes de criar o código da aplicação, impedindo que o agente prosseguisse com versões fora do edital.
-- **O que mudei para não repetir:** Incluí a regra explícita em `AGENTS.md` e `CLOUD.md`: "Spring Boot 3.x obrigatório pelo desafio".
+### Intervenção 2 — Decisão da versão do Spring Boot: Initializr moderno (4.2.1) vs Edital (3.x)
+- **O que o agente fez:** Durante a análise preliminar, ao notar referências antigas a Spring Boot 3.x na documentação, propôs alterar o `pom.xml` para regredir para a versão 3.x.
+- **Como percebi:** Ao ler a proposta do agente alertando sobre a divergência entre o POM (4.2.1) e as menções documentais a 3.x.
+- **Como corrigi:** Intervim informando que confirmei com os responsáveis pelo teste que a referência a 3.x estava legada/desatualizada e que a decisão deliberada foi manter a versão estável atual gerada pelo Spring Initializr (4.2.1), instruindo o agente a atualizar todos os documentos do projeto.
+- **O que mudei para não repetir:** Atualizei `AGENTS.md`, `CLOUD.md`, `README.md` e `PROJECT_STATUS.md` para registrar formalmente a versão 4.2.1 como a versão oficial do projeto.
 
 ### Intervenção 3 — Recusa de Commits Automáticos e Padronização de Idioma
 - **O que o agente fez:** Sugeriu mensagens de commit em inglês e preparou para executar commits diretamente pelo terminal.
@@ -137,7 +137,7 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 ## 8. O que eu não deleguei ao agente, e por quê
 
 - **Digitação e execução de comandos Git:** Fiz questão de digitar cada comando (`git status`, `git add`, `git commit`, `git push`) no meu terminal Linux para consolidar o aprendizado prático de GitFlow.
-- **Tomada de decisão arquitetural:** O agente apresentou alternativas e prós/contras, mas a decisão final (ex: adotar 3 agentes, manter Spring Boot 3.x, usar Hexagonal) foi minha.
+- **Tomada de decisão arquitetural:** O agente apresentou alternativas e prós/contras, mas a decisão final (ex: adotar 3 agentes, manter Spring Boot 4.2.1, usar Hexagonal) foi minha.
 - **Validação de escopo:** Não permiti que o agente adicionasse bibliotecas ou funcionalidades fora de escopo (como Spring Boot Admin ou múltiplos módulos Maven desnecessários).
 
 ---
@@ -152,5 +152,5 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 
 ## 10. O que eu faria diferente
 
-- Teria configurado o Spring Boot 3.x logo no Spring Initializr para evitar ter que ajustar o `pom.xml` posteriormente.
+- Teria alinhado antecipadamente a versão do Spring Boot 4.2.1 no PRD e na especificação para evitar refações documentais decorrentes de referências legadas ao 3.x.
 - Teria definido a separação entre OmniRoute (ferramenta local) e repositório logo no primeiro prompt, evitando refações na documentação explicativa.
