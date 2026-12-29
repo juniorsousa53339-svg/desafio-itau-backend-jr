@@ -6,6 +6,6 @@ package com.github.juniorsousa53339_svg.employeeapi.domain.model;
  * Esta classe não depende de frameworks de persistência ou de transporte HTTP.
  */
 
-public class Employee {
+public class Employee{
 
 }
