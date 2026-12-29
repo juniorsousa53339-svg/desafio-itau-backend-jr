@@ -32,6 +32,8 @@ A aplicação foi estruturada seguindo a Arquitetura Hexagonal para isolar as re
 
 Documentação completa da especificação: [`docs/spec.md`](docs/spec.md) | PRD: [`docs/prd.md`](docs/prd.md).
 
+> **Estado atual:** a arquitetura inicial foi estruturada e commitada em `bc34a44`. A implementação funcional dos casos de uso, endpoints, persistência e testes ainda está pendente.
+
 ---
 
 ## 🤖 Engenharia Assistida por IA

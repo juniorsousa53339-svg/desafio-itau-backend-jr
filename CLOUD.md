@@ -15,11 +15,13 @@ Construir uma API RESTful interna para cadastrar, listar e remover colaboradores
 ## Estado Atual do Projeto
 
 - **Fase 1 (Arquitetura e Infraestrutura de IA):** Concluída e auditada.
-  - Contexto central, diário oficial `AI_USAGE.md` (10 seções do desafio) e `AGENTS.md` completos.
-  - Agentes especializados (`mentor`, `code-reviewer`, `test-engineer`), rules e skills estruturados em `cloud/`.
-  - Prompts reutilizáveis catalogados em `cloud/prompts/`.
+  - Contexto central, diário oficial `AI_USAGE.md`, `AGENTS.md`, agents, rules, skills e workflows disponíveis.
   - `README.md`, `docs/prd.md` e `docs/spec.md` disponíveis.
-- **Fase 2 (Arquitetura de Software e Implementação):** Pronta para iniciar em nova sessão, começando pelo planejamento e criação exclusiva dos pacotes da Arquitetura Hexagonal.
+- **Fase 2A (Estrutura arquitetural):** Concluída.
+  - Commit inicial `bc34a44` na `develop` e sincronizado com `origin/develop`.
+  - Pacotes Hexagonal, esqueleto de ports, commands, DTOs, services, adapters e infraestrutura criados.
+  - Docker, Docker Compose, CI, Jacoco e perfis de ambiente preparados.
+- **Fase 2B (Implementação funcional):** Pendente e pronta para iniciar após a confirmação do contrato HTTP.
 
 ## Requisitos Principais
 
@@ -58,8 +60,19 @@ Os agentes devem consultar estritamente:
 - Spring Boot: https://docs.spring.io/spring-boot/index.html
 - Spring Framework: https://docs.spring.io/spring-framework/reference/
 
-## Próximos Passos (Fase 2)
+## Próximos Passos (Fase 2B)
 
-1. Manter e validar a versão do Spring Boot 4.2.1 no `pom.xml`.
-2. Desenhar e criar exclusivamente a estrutura de pacotes da Arquitetura Hexagonal.
-3. Validar a organização dos pacotes antes de iniciar a implementação das classes.
+1. Fechar o contrato HTTP e a semântica de PATCH.
+2. Implementar `Employee`, `Email` e invariantes de domínio.
+3. Implementar use cases e ports de persistência.
+4. Implementar adaptadores JPA e HTTP com exception handling.
+5. Implementar testes comportamentais dos critérios CA-01 a CA-11.
+6. Validar Docker, Compose, Swagger e PostgreSQL em execução.
+
+## Decisões já aprovadas
+
+- Mantém-se Spring Boot 4.2.1.
+- Requests e Commands permanecem separados por operação nesta etapa.
+- `EmployeeResponse` mantém `Long id` como identificador público interno.
+- PUT substitui os dados obrigatórios; PATCH atualiza apenas campos informados.
+- O campo omitido em PATCH é preservado; a regra para `null` deve ser confirmada antes da implementação.

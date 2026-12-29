@@ -29,18 +29,29 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 
 ## 📋 Mapeamento de Pendências para as Próximas Sessões
 
-### 1. O que já está concluído agora:
-- Toda a infraestrutura documental de IA, regras, skills, workflows, prompts, spec e README.
+### 1. Concluído — Etapa 1, documentação e infraestrutura de IA:
+- Análise do desafio, PRD, especificação e contexto técnico.
+- `AGENTS.md`, `AI_USAGE.md`, agents, rules, skills e workflows.
+- GitFlow configurado em `main` e `develop`.
 
-### 2. O que depende diretamente da implementação do software (Fase 2):
-- [x] Manter Spring Boot 4.2.1 no `pom.xml`, conforme decisão aprovada.
-- [x] Desenhar e criar os pacotes da Arquitetura Hexagonal (`domain`, `application`, `adapters.in.web`, `adapters.out.persistence`, `infrastructure.config`).
-- [ ] Implementar Entidade rica `Employee` e Value Object de e-mail no domínio.
-- [ ] Implementar Portas e Casos de Uso (`Create`, `List`, `Update`, `Patch` e `DeleteEmployee`). A estrutura já foi criada.
-- [ ] Implementar Controllers REST e DTOs com validação Bean Validation.
-- [ ] Implementar Adaptadores JPA com PostgreSQL e migrações Flyway.
-- [ ] Implementar testes unitários (JUnit 5 + Mockito) cobrindo todos os critérios de aceitação.
-- [x] Criar estrutura arquitetural de `Dockerfile`, `docker-compose.yml` e CI.
+### 2. Concluído — Commit inicial da arquitetura:
+- Commit `bc34a44` registrado na `develop` e sincronizado com `origin/develop`.
+- Estrutura de pacotes Hexagonal criada em `domain`, `application`, `adapters` e `infrastructure`.
+- Ports, Commands, DTOs, mappers, services, controller e adaptadores foram preparados como esqueletos.
+- Classes principais restauradas na árvore Java correta.
+- Spring Boot 4.2.1, PostgreSQL, H2, Flyway, Docker, Docker Compose, CI, JaCoCo e Testcontainers preparados.
+- Perfis `dev`, `test` e `docker` estruturados.
+- Suíte estrutural compilada e o contexto Spring executado localmente em teste básico.
+
+### 3. Pendente — implementação funcional:
+- [ ] Implementar entidade rica `Employee` e Value Object `Email`.
+- [ ] Implementar Ports de entrada e saída e os cinco casos de uso.
+- [ ] Implementar controller REST, DTOs completos, mappers e exception handler.
+- [ ] Implementar entidade JPA, repositório Spring Data e adaptador de persistência.
+- [ ] Implementar unicidade do e-mail com verificação da aplicação e constraint no banco.
+- [ ] Implementar PUT/PATCH e fechar os contratos HTTP.
+- [ ] Implementar testes unitários e de integração dos critérios CA-01 a CA-11.
+- [ ] Validar Docker, Docker Compose, Swagger, PostgreSQL e pipeline em execução.
 
 ### 3. O que só poderá ser finalizado no encerramento do projeto (Fase 3):
 - [ ] Preenchimento final dos números de tempo e % de código gerado no `AI_USAGE.md`.
@@ -58,21 +69,25 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 3. **Arquitetura de Software:** Arquitetura Hexagonal (Ports & Adapters) proporcional e enxuta, com domínio isolado de anotações de frameworks.
 4. **Camada de IA:** 3 agentes focados (Mentor, Reviewer, Test Engineer), 3 skills reutilizáveis e prompts padronizados, com total transparência e supervisão humana.
 5. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
+6. **Requests e Commands:** DTOs separados por operação; Commands transportam dados mínimos da aplicação.
+7. **Identificador público:** manter `Long id` no `EmployeeResponse` nesta API interna. Ocultar o ID não substitui autorização ou controle de acesso.
+8. **PATCH:** preservar campos omitidos; campos informados devem ser validados. Confirmar o tratamento de `null` antes da implementação.
 
 ---
 
 ## Última Atividade Realizada
 
-Estrutura arquitetural criada em `domain`, `application`, `adapters` e `infrastructure`. A classe principal foi restaurada em `src/main/java`. Docker, Docker Compose, CI, perfis, Testcontainers, Jacoco e esqueletos de testes foram preparados. `./mvnw clean compile`, `./mvnw test-compile` e `./mvnw clean test` concluíram com sucesso nesta etapa.
+Commit `bc34a44` (`feat: adicionar arquitetura hexagonal inicial`) concluído na `develop` e enviado para `origin/develop`. A estrutura arquitetural foi criada em `domain`, `application`, `adapters` e `infrastructure`; a classe principal foi restaurada em `src/main/java`. Docker, Docker Compose, CI, perfis, Testcontainers, Jacoco e esqueletos de testes foram preparados. `./mvnw clean compile`, `./mvnw test-compile` e `./mvnw clean test` concluíram com sucesso para o estado estrutural atual.
 
 ---
 
 ## 🎯 Próximo Passo Exato (Para Início da Nova Sessão)
 
 > **Próxima fase: implementar a lógica de negócio:**
-> 1. Implementar a entidade rica e os invariantes de domínio.
-> 2. Implementar os casos de uso e os adaptadores JPA.
-> 3. Implementar os endpoints HTTP, o handler de exceções e os testes comportamentais.
+> 1. Confirmar contrato HTTP e semântica de PATCH antes de escrever endpoints.
+> 2. Implementar `Employee`, `Email` e exceções de domínio.
+> 3. Implementar casos de uso, adaptadores JPA e HTTP.
+> 4. Implementar testes comportamentais dos critérios CA-01 a CA-11.
 
 ---
 

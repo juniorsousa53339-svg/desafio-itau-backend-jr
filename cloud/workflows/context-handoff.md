@@ -9,9 +9,11 @@ O `AGENTS.md` direciona para este workflow ao detectar uma nova sessão, troca d
 1. Ler `AGENTS.md`.
 2. Ler `PROJECT_STATUS.md`.
 3. Ler `CLOUD.md`.
-4. Ler `AI_USAGE.md` quando o trabalho envolver IA, agents, rules ou skills.
-5. Verificar branch e estado do Git.
-6. Ler apenas os arquivos relacionados à próxima tarefa.
+4. Ler `docs/SESSION_HANDOFF.md` para obter o estado resumido da retomada.
+5. Ler `AI_USAGE.md` quando o trabalho envolver IA, agents, rules ou skills.
+6. Ler `docs/spec.md` antes de implementar requisitos ou casos de uso.
+7. Verificar branch e estado do Git.
+8. Ler apenas os arquivos relacionados à próxima tarefa.
 
 ## Ao finalizar uma etapa
 

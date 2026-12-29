@@ -66,6 +66,10 @@ Este documento cumpre o requisito obrigatório do Desafio Técnico para Engenhei
 | 3 | Papel do OmniRoute | Documentar como camada de orquestração do projeto | Separar como serviço local de roteamento do ambiente | Transparência técnica: OmniRoute roteia modelos via terminal, mas a persistência do projeto está no Git | Pendente |
 | 4 | Fluxo de Git e Idioma | Sugestão inicial de commits automáticos em inglês | GitFlow manual (`main`/`develop`) com mensagens em português | Praticar os comandos no terminal Linux e padronizar o histórico do repositório em português | `ce20d04` |
 | 5 | Ordem de Implementação | Iniciar criando pacotes e classes de uma vez | Concluir e auditar a arquitetura de IA antes de qualquer pacote Java | "Spec antes do prompt" e isolamento de etapas de engenharia | `ce20d04` |
+| 6 | Estrutura de Requests e Commands | Unificar tipos semelhantes em uma abstração comum | Manter DTOs separados por operação e Commands mínimos por caso de uso | POST, PUT e PATCH possuem semânticas diferentes; unificação agora adicionaria acoplamento sem ganho claro | `bc34a44` |
+| 7 | Identificador nas Responses | Ocultar o ID interno por privacidade | Manter `Long id` no `EmployeeResponse` nesta API interna | O ID identifica o recurso e dá suporte a PUT/PATCH/DELETE; ocultação não substitui autorização | `bc34a44` |
+| 8 | Semântica de PATCH | Usar uma única atualização genérica | Separar `PatchEmployeeUseCase` e manter campos opcionais | PATCH exige preservar campos omitidos e validar somente campos informados | Pendente até implementação |
+| 9 | Estrutura inicial | Criar domínio e implementação completos em uma única etapa | Commitar primeiro uma arquitetura estrutural e aguardar nova fase | Evitar antecipar lógica sem especificação detalhada e criar uma base revisável | `bc34a44` |
 
 ---
 
@@ -146,11 +150,18 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 
 - **Tempo total aproximado nesta etapa:** ~4 horas de análise, desenho e refinamento documental.
 - **% estimada de documentação escrita com apoio do agente:** ~85% (estruturação textual colaborativa, com 100% de revisão e validação humana).
-- **% estimada de código Java da aplicação escrito pelo agente:** 0% (iniciará na Fase 2).
+- **% estimada de código Java da aplicação escrito pelo agente:** Estrutura arquitetural criada com apoio de IA; a implementação funcional ainda não começou. A execução desta etapa será registrada antes da primeira implementação.
 
 ---
 
-## 10. O que eu faria diferente
+## 10. Estado atual e próximo passo
+
+- A estrutura arquitetural inicial foi commitada como `bc34a44` na `develop` e enviada para `origin/develop`.
+- Domínio, casos de uso, controllers, persistência e testes funcionais ainda não estão implementados.
+- Docker, Docker Compose, Swagger e a pipeline ainda devem ser executados e validados antes de serem declarados concluídos.
+- O próximo trabalho deve começar pela entidade rica, Commands, ports e casos de uso, após confirmar o contrato HTTP e a semântica de PATCH.
+
+## 11. O que eu faria diferente
 
 - Teria alinhado antecipadamente a versão do Spring Boot 4.2.1 no PRD e na especificação para evitar refações documentais decorrentes de referências legadas ao 3.x.
 - Teria definido a separação entre OmniRoute (ferramenta local) e repositório logo no primeiro prompt, evitando refações na documentação explicativa.

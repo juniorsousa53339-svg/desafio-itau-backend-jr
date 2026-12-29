@@ -62,9 +62,23 @@ Comportamento esperado:
 - retornar o status HTTP definido para remoção bem-sucedida;
 - retornar erro consistente quando o identificador não existir.
 
-## Contrato HTTP preliminar
+## Contrato HTTP aprovado para implementação
 
-Os status codes e o formato final de erro ainda devem ser validados durante o planejamento dos adaptadores HTTP. A decisão deve ser registrada antes da implementação.
+- `POST /employees`: `201 Created` e recomendação de `Location` para o recurso criado.
+- `GET /employees`: `200 OK`, incluindo coleção vazia como `[]`.
+- `PUT /employees/{id}`: `200 OK` após substituição completa.
+- `PATCH /employees/{id}`: `200 OK` após atualização parcial.
+- `DELETE /employees/{id}`: `204 No Content` após remoção.
+- Dados inválidos: `400 Bad Request`.
+- Colaborador inexistente: `404 Not Found`.
+- E-mail duplicado: `409 Conflict`.
+- Erros devem usar um formato público consistente, sem stack trace ou detalhes de SQL.
+
+### Semântica do PATCH
+
+- Campos não informados devem ser preservados.
+- Campos informados devem respeitar Bean Validation e as invariantes do domínio.
+- A diferença entre ausência e `null` deve ser decidida explicitamente antes da implementação do DTO.
 
 ## Regras de domínio
 
@@ -101,17 +115,18 @@ A direção de dependências deve apontar para o domínio. O domínio não deve 
 | CA-10 | É possível atualizar integralmente via PUT | Teste do caso de uso e integração HTTP |
 | CA-11 | É possível atualizar parcialmente via PATCH | Teste do caso de uso e integração HTTP |
 
-## Decisões pendentes
+## Decisões registradas
 
-- Manter Spring Boot 4.2.1, conforme decisão aprovada.
-- Escolher H2, PostgreSQL ou ambos conforme o custo-benefício.
-- Definir os status codes e o contrato de erro.
-- Definir estratégia de migração e persistência.
-- Definir a estrutura final dos pacotes antes de criar classes.
+- Spring Boot 4.2.1 foi aprovado e permanece no projeto.
+- H2 será usado em testes rápidos e PostgreSQL em desenvolvimento/Docker.
+- Flyway será usado para migrations.
+- Requests serão separados por operação; Commands serão separados por caso de uso.
+- `EmployeeResponse` manterá `Long id` nesta API interna.
+- PUT exige todos os campos obrigatórios; PATCH aceita campos opcionais.
+- Resta decidir a semântica de `null` no PATCH antes da implementação.
 
-## Fora do escopo desta etapa
+## Estado desta especificação
 
-- Criar classes da aplicação.
-- Criar pacotes Java da Arquitetura Hexagonal.
-- Implementar controllers, casos de uso ou entidades.
-- Configurar banco, Docker ou Swagger.
+- A estrutura arquitetural já foi criada e commitada em `bc34a44`.
+- O comportamento funcional, os testes, a execução Docker e a validação Swagger continuam pendentes.
+- Esta especificação deve ser usada como base da próxima implementação.
