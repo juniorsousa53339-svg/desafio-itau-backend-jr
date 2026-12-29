@@ -60,7 +60,7 @@ A API deve ser documentada com Swagger/OpenAPI, testada e executável via Docker
 
 - Java 17 ou superior.
 - Spring Boot 4.2.1 (versão estável mais atual gerada pelo Spring Initializr).
-- JPA com H2 ou PostgreSQL.
+- JPA com H2 em memória.
 - Bean Validation.
 - Swagger/OpenAPI.
 - Testes unitários com JUnit 5 e Mockito ou equivalente.

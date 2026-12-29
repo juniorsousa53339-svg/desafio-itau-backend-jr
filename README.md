@@ -11,7 +11,7 @@ Este projeto faz parte do Desafio Técnico para Engenheiro(a) de Software Júnio
 - **Linguagem:** Java 17+
 - **Framework:** Spring Boot 4.2.1
 - **Persistência:** Spring Data JPA / Hibernate
-- **Banco de Dados:** PostgreSQL (produção/Docker) / H2 (testes)
+- **Banco de Dados:** H2 em memória para execução local, testes e Docker
 - **Migrações:** Flyway Database Migration
 - **Validação:** Bean Validation (`jakarta.validation`)
 - **Documentação:** Springdoc OpenAPI 3 / Swagger UI
@@ -61,11 +61,14 @@ cd desafio-itau-backend-jr
 git switch develop
 ```
 
-### 2. Compilar e executar a aplicação
+### 2. Compilar e executar a aplicação local com H2
+Selecione explicitamente o perfil `h2` para habilitar o console e Swagger UI:
 ```bash
-./mvnw clean spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
-A API estará acessível em: `http://localhost:8080`.
+A aplicação usa H2 em memória. A API estará acessível em `http://localhost:8080`; sem perfil `h2`, o banco continua sendo H2, mas o console e a documentação interativa permanecem desabilitados.
+
+Os dados do H2 são reiniciados quando a aplicação encerra e não persistem entre execuções. O processo Java/container usa Eclipse Temurin; OpenJ9 não está configurado neste projeto.
 
 ---
 
@@ -86,9 +89,9 @@ Para compilar apenas as classes de teste:
 
 ## 🐳 Como Rodar via Docker / Docker Compose
 
-A aplicação está preparada para execução em container com Docker e PostgreSQL.
+O Docker Compose executa somente a API; o H2 em memória fica dentro do processo da aplicação.
 
-### Subir os serviços (API + PostgreSQL):
+### Subir a aplicação:
 ```bash
 docker compose up -d --build
 ```
@@ -102,10 +105,13 @@ docker compose down
 
 ## 📖 Documentação da API (Swagger / OpenAPI)
 
-Com a aplicação em execução, acesse a documentação interativa pelo navegador:
+Com a aplicação em execução pelo perfil local explícito `h2` (consulte a seção anterior), acesse:
 
-- **Swagger UI:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) (o caminho `/swagger-ui.html` também redireciona)
 - **OpenAPI JSON:** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+- **Console H2:** [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+
+No formulário do console H2, use JDBC URL `jdbc:h2:mem:employeeapi;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE`, usuário `sa` e senha em branco. O console e o Swagger estão desabilitados fora do perfil local `h2`. O console é uma ferramenta de desenvolvimento e não deve ser exposto em produção. O OpenAPI ainda não lista operações, pois os métodos do controller não foram implementados.
 
 ---
 
@@ -152,6 +158,24 @@ curl -X POST http://localhost:8080/employees \
 curl -X DELETE http://localhost:8080/employees/2
 ```
 **Resposta esperada (`204 No Content`)**
+
+---
+
+## 📦 Commit manual
+
+Depois de revisar as alterações, você pode prepará-las e fazer o commit manualmente na branch `develop`:
+
+```bash
+git status
+git diff
+git add README.md AGENTS.md CLOUD.md PROJECT_STATUS.md AI_USAGE.md docs/prd.md docs/spec.md docs/SESSION_HANDOFF.md pom.xml Dockerfile docker-compose.yml src/main/resources src/test/java
+
+git diff --cached --check
+git diff --cached
+git commit -m "chore: padronizar persistencia com H2"
+```
+
+Revise o diff staged antes de confirmar o commit.
 
 ---
 

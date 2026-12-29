@@ -14,6 +14,7 @@ Construir uma API RESTful interna para cadastrar, listar e remover colaboradores
 
 ## Estado Atual do Projeto
 
+- **Banco de dados:** H2 em memória como única tecnologia de persistência configurada.
 - **Fase 1 (Arquitetura e Infraestrutura de IA):** Concluída e auditada.
   - Contexto central, diário oficial `AI_USAGE.md`, `AGENTS.md`, agents, rules, skills e workflows disponíveis.
   - `README.md`, `docs/prd.md` e `docs/spec.md` disponíveis.
@@ -27,7 +28,7 @@ Construir uma API RESTful interna para cadastrar, listar e remover colaboradores
 
 - Java 17 ou superior.
 - Spring Boot 4.2.1 (versão estável oficial do Spring Initializr do projeto).
-- JPA com PostgreSQL (produção/Docker) e H2 (testes).
+- JPA com H2 em memória para execução local, testes e Docker.
 - Bean Validation (`jakarta.validation`).
 - Swagger/OpenAPI interativo.
 - Execução containerizada via Docker / Docker Compose.
@@ -67,7 +68,7 @@ Os agentes devem consultar estritamente:
 3. Implementar use cases e ports de persistência.
 4. Implementar adaptadores JPA e HTTP com exception handling.
 5. Implementar testes comportamentais dos critérios CA-01 a CA-11.
-6. Validar Docker, Compose, Swagger e PostgreSQL em execução.
+6. Validar Docker, Compose, Swagger e H2 em execução.
 
 ## Decisões já aprovadas
 

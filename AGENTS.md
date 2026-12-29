@@ -8,7 +8,7 @@ Este arquivo é o ponto de entrada principal do projeto para agentes de IA (Clau
 
 - **Linguagem:** Java 17+
 - **Framework:** Spring Boot 4.2.1 (versão estável oficial do Spring Initializr do projeto)
-- **Persistência:** Spring Data JPA com PostgreSQL (produção/Docker) e Flyway migrations
+- **Persistência:** Spring Data JPA com H2 e Flyway migrations
 - **Validação:** Bean Validation (`jakarta.validation`)
 - **Documentação da API:** Springdoc OpenAPI / Swagger UI
 - **Build Tool:** Apache Maven via Maven Wrapper (`./mvnw`)
@@ -70,9 +70,9 @@ Todo comando deve utilizar o wrapper local do Maven:
   ```bash
   ./mvnw test-compile
   ```
-- **Iniciar a aplicação localmente:**
+- **Iniciar a aplicação localmente com H2, Swagger UI e console:**
   ```bash
-  ./mvnw spring-boot:run
+  ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
   ```
 - **Empacotar a aplicação em JAR:**
   ```bash

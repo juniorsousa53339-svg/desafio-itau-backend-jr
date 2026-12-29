@@ -118,7 +118,7 @@ A direção de dependências deve apontar para o domínio. O domínio não deve 
 ## Decisões registradas
 
 - Spring Boot 4.2.1 foi aprovado e permanece no projeto.
-- H2 será usado em testes rápidos e PostgreSQL em desenvolvimento/Docker.
+- H2 será usado como banco exclusivo em desenvolvimento, testes e Docker.
 - Flyway será usado para migrations.
 - Requests serão separados por operação; Commands serão separados por caso de uso.
 - `EmployeeResponse` manterá `Long id` nesta API interna.

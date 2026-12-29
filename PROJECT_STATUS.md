@@ -39,9 +39,10 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 - Estrutura de pacotes Hexagonal criada em `domain`, `application`, `adapters` e `infrastructure`.
 - Ports, Commands, DTOs, mappers, services, controller e adaptadores foram preparados como esqueletos.
 - Classes principais restauradas na árvore Java correta.
-- Spring Boot 4.2.1, PostgreSQL, H2, Flyway, Docker, Docker Compose, CI, JaCoCo e Testcontainers preparados.
-- Perfis `dev`, `test` e `docker` estruturados.
+- Spring Boot 4.2.1, H2, Flyway, Docker, Docker Compose, CI e JaCoCo preparados.
+- Perfil de teste configurado para H2; perfil local `h2` habilita Swagger UI e console.
 - Suíte estrutural compilada e o contexto Spring executado localmente em teste básico.
+- H2 configurado como banco único para execução local, testes e Docker; console e Swagger/OpenAPI habilitados somente pelo perfil explícito `h2`.
 
 ### 3. Pendente — implementação funcional:
 - [ ] Implementar entidade rica `Employee` e Value Object `Email`.
@@ -51,7 +52,8 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 - [ ] Implementar unicidade do e-mail com verificação da aplicação e constraint no banco.
 - [ ] Implementar PUT/PATCH e fechar os contratos HTTP.
 - [ ] Implementar testes unitários e de integração dos critérios CA-01 a CA-11.
-- [ ] Validar Docker, Docker Compose, Swagger, PostgreSQL e pipeline em execução.
+- [ ] Validar Docker, Docker Compose, H2 e pipeline em execução.
+- [x] Validar Swagger UI/OpenAPI em execução local com perfil H2.
 
 ### 3. O que só poderá ser finalizado no encerramento do projeto (Fase 3):
 - [ ] Preenchimento final dos números de tempo e % de código gerado no `AI_USAGE.md`.
@@ -64,25 +66,28 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 
 ## Decisões Arquiteturais Registradas
 
-1. **GitFlow:** Branches `main` (produção/estável) e `develop` (desenvolvimento ativo). Commits manuais com mensagens em português seguindo Conventional Commits.
-2. **Spring Boot:** versão 4.2.1, conforme decisão aprovada para o projeto.
-3. **Arquitetura de Software:** Arquitetura Hexagonal (Ports & Adapters) proporcional e enxuta, com domínio isolado de anotações de frameworks.
-4. **Camada de IA:** 3 agentes focados (Mentor, Reviewer, Test Engineer), 3 skills reutilizáveis e prompts padronizados, com total transparência e supervisão humana.
-5. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
-6. **Requests e Commands:** DTOs separados por operação; Commands transportam dados mínimos da aplicação.
-7. **Identificador público:** manter `Long id` no `EmployeeResponse` nesta API interna. Ocultar o ID não substitui autorização ou controle de acesso.
-8. **PATCH:** preservar campos omitidos; campos informados devem ser validados. Confirmar o tratamento de `null` antes da implementação.
+1. **Persistência:** H2 em memória é o banco exclusivo; o perfil `h2` habilita Swagger UI e console.
+2. **GitFlow:** Branches `main` (produção/estável) e `develop` (desenvolvimento ativo). Commits manuais com mensagens em português seguindo Conventional Commits.
+3. **Spring Boot:** versão 4.2.1, conforme decisão aprovada para o projeto.
+4. **Arquitetura de Software:** Arquitetura Hexagonal (Ports & Adapters) proporcional e enxuta, com domínio isolado de anotações de frameworks.
+5. **Camada de IA:** 3 agentes focados (Mentor, Reviewer, Test Engineer), 3 skills reutilizáveis e prompts padronizados, com total transparência e supervisão humana.
+6. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
+7. **Requests e Commands:** DTOs separados por operação; Commands transportam dados mínimos da aplicação.
+8. **Identificador público:** manter `Long id` no `EmployeeResponse` nesta API interna. Ocultar o ID não substitui autorização ou controle de acesso.
+9. **PATCH:** preservar campos omitidos; campos informados devem ser validados. Confirmar o tratamento de `null` antes da implementação.
 
 ---
 
 ## Última Atividade Realizada
 
-Commit `bc34a44` (`feat: adicionar arquitetura hexagonal inicial`) concluído na `develop` e enviado para `origin/develop`. A estrutura arquitetural foi criada em `domain`, `application`, `adapters` e `infrastructure`; a classe principal foi restaurada em `src/main/java`. Docker, Docker Compose, CI, perfis, Testcontainers, Jacoco e esqueletos de testes foram preparados. `./mvnw clean compile`, `./mvnw test-compile` e `./mvnw clean test` concluíram com sucesso para o estado estrutural atual.
+H2 configurado como único banco suportado para aplicação, testes e Docker. O console e o Swagger/OpenAPI são habilitados pelo perfil local explícito `h2`. O starter `spring-boot-h2console` permite disponibilizar `/h2-console` no Spring Boot 4.2. As classes de teste de configuração foram esvaziadas conforme decisão do desenvolvedor; a validação desta etapa limita-se à compilação das classes.
 
 ---
 
 ## 🎯 Próximo Passo Exato (Para Início da Nova Sessão)
 
+> A documentação e configuração de H2 foram ajustadas; testes de configuração estão vazios por decisão do desenvolvedor. Não houve execução de testes nesta etapa. OpenJ9 não está configurado; o runtime é Eclipse Temurin no Docker e o JDK instalado localmente.
+>
 > **Próxima fase: implementar a lógica de negócio:**
 > 1. Confirmar contrato HTTP e semântica de PATCH antes de escrever endpoints.
 > 2. Implementar `Employee`, `Email` e exceções de domínio.

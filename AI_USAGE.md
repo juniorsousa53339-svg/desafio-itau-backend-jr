@@ -157,8 +157,12 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 ## 10. Estado atual e próximo passo
 
 - A estrutura arquitetural inicial foi commitada como `bc34a44` na `develop` e enviada para `origin/develop`.
-- Domínio, casos de uso, controllers, persistência e testes funcionais ainda não estão implementados.
-- Docker, Docker Compose, Swagger e a pipeline ainda devem ser executados e validados antes de serem declarados concluídos.
+- H2 em memória é o banco único configurado para aplicação local, testes e Docker; Swagger UI e console ficam habilitados apenas com perfil explícito `h2`.
+- O starter oficial `spring-boot-h2console` foi adicionado porque o Spring Boot 4.2 requer esse módulo para a configuração do console H2.
+- Nesta etapa, as classes de teste relacionadas à configuração foram esvaziadas conforme decisão do desenvolvedor; foi executada somente a compilação de classes de teste.
+- O runtime da imagem e o ambiente local consultado usam Eclipse Temurin/SapMachine; OpenJ9 não está configurado.
+- O documento OpenAPI ainda não lista paths: os métodos REST do controller continuam sem implementação, fora do escopo desta etapa.
+- A validação da execução Docker e da pipeline permanece pendente.
 - O próximo trabalho deve começar pela entidade rica, Commands, ports e casos de uso, após confirmar o contrato HTTP e a semântica de PATCH.
 
 ## 11. O que eu faria diferente
