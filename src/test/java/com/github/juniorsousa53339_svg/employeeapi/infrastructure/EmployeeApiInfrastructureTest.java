@@ -26,6 +26,9 @@ class EmployeeApiInfrastructureTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.paths['/employees'].get").exists())
                 .andExpect(jsonPath("$.paths['/employees'].post").exists())
-                .andExpect(jsonPath("$.paths['/employees/{id}'].delete").exists());
+                .andExpect(jsonPath("$.paths['/employees/{id}'].delete").exists())
+                .andExpect(jsonPath("$.paths['/employees'].post.responses['201']").exists())
+                .andExpect(jsonPath("$.paths['/employees'].post.responses['409']").exists())
+                .andExpect(jsonPath("$.paths['/employees/{id}'].delete.responses['404']").exists());
     }
 }
