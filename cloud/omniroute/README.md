@@ -19,6 +19,10 @@ A interface de IA pode se comunicar com o serviço enquanto ele estiver iniciado
 - Disponibiliza um dashboard para acompanhar o uso e identificar o provedor em utilização.
 - Pode oferecer alternância ou fallback quando esses recursos estiverem configurados e forem suportados.
 
+## Modelos acessados neste projeto
+
+Pelo OmniRoute o desenvolvedor teve acesso a modelos da **NVIDIA**, ao **Claude Code** e ao **ChatGPT**.
+
 ## O que não está integrado ao repositório
 
 O OmniRoute não está conectado automaticamente à arquitetura documental deste projeto. Ele não:

@@ -23,9 +23,10 @@ resultado, validação e atualização do PROJECT_STATUS.md
 | Mentor | `agents/mentor.md` | Orientar requisitos, decisões e aprendizagem |
 | Code Reviewer | `agents/code-reviewer.md` | Revisar qualidade e arquitetura |
 | Test Engineer | `agents/test-engineer.md` | Planejar e avaliar testes |
-| Documentação oficial | `skills/official-documentation/SKILL.md` | Pesquisar fontes compatíveis |
-| Análise de decisões | `skills/decision-analysis/SKILL.md` | Avaliar alternativas e riscos |
-| Git Commit Assistant | `skills/git-commit-assistant/SKILL.md` | Orientar versionamento manual |
+| Documentação oficial | `../.claude/skills/official-documentation/SKILL.md` | Pesquisar fontes compatíveis |
+| Análise de decisões | `../.claude/skills/decision-analysis/SKILL.md` | Avaliar alternativas e riscos |
+| Git Commit Assistant | `../.claude/skills/git-commit-assistant/SKILL.md` | Orientar versionamento manual |
+| Verificar entrega | `../.claude/skills/verificar-entrega/SKILL.md` | Rodar testes e conferir os critérios de aceite por HTTP |
 | Ciclo de engenharia | `workflows/engineering-lifecycle.md` | Organizar uma mudança completa |
 | Transferência de contexto | `workflows/context-handoff.md` | Retomar e entregar contexto |
 | Rules | `rules/` | Restringir decisões e padrões |
@@ -45,4 +46,4 @@ resultado, validação e atualização do PROJECT_STATUS.md
 
 O catálogo e os arquivos são uma integração declarativa. Eles permitem roteamento de instruções somente quando a ferramenta de IA carrega `AGENTS.md` e segue os arquivos do projeto.
 
-Nenhum componente Markdown executa outro componente sozinho. O OmniRoute é um serviço local separado e não executa Agents, Skills ou Workflows. Quando a ferramenta não oferecer descoberta automática, o agente deve usar este catálogo como protocolo de consulta manual.
+As skills ficam em `.claude/skills/` e são descobertas pelo Claude Code: ele as aciona pela descrição ou o desenvolvedor as chama com `/nome`. Agents, rules e workflows em `cloud/` continuam sendo instruções que só valem quando lidas. O OmniRoute é um serviço local separado e não executa Agents, Skills ou Workflows. Quando a ferramenta não oferecer descoberta automática, o agente deve usar este catálogo como protocolo de consulta manual.

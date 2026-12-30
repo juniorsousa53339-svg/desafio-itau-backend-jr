@@ -1,8 +1,18 @@
+---
+name: git-commit-assistant
+description: Orienta commits por funcionalidade sem executá-los. Use quando o desenvolvedor pedir ajuda para commitar, separar alterações ou escrever mensagens Conventional Commits.
+allowed-tools: Bash(git status *) Bash(git diff *) Bash(git log *)
+---
+
 # Skill: Git Commit Assistant
 
 ## Objetivo
 
 Orientar o desenvolvedor manualmente no preparo, revisão e envio de commits.
+
+## Estado atual do repositório
+
+!`git status --short`
 
 ## Procedimento
 

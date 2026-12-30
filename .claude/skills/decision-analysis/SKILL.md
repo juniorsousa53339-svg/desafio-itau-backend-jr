@@ -1,3 +1,8 @@
+---
+name: decision-analysis
+description: Compara alternativas, custos e riscos antes de uma decisão técnica. Use quando o desenvolvedor pedir para escolher entre abordagens, bibliotecas, desenhos ou escopo.
+---
+
 # Skill: análise de decisões técnicas
 
 ## Objetivo

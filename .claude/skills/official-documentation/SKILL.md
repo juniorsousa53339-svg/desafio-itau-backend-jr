@@ -1,3 +1,8 @@
+---
+name: official-documentation
+description: Consulta documentação oficial compatível com as versões do pom.xml. Use antes de responder dúvidas ou usar APIs de Java, Spring Boot ou Spring Framework.
+---
+
 # Skill: pesquisa em documentação oficial
 
 ## Objetivo
