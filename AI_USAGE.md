@@ -1,6 +1,6 @@
 # Diário de desenvolvimento com agentes
 
-> Usei agentes de IA para ganhar produtividade na implementação. Participei da arquitetura e dos contratos, defini e validei as regras de negócio, direcionei os agentes, revisei o resultado e respondo pelo que foi entregue. Os números da seção 9 mostram o quanto do código foi redigido por IA.
+> Usei a IA como ferramenta de produtividade e apoio à implementação. As decisões, o direcionamento e a validação técnica são minha responsabilidade. A seção 2 traz minha autoavaliação de participação; a seção 9, a medição de quem redigiu o código.
 
 ## 1. Setup
 
@@ -17,6 +17,15 @@
 ---
 
 ## 2. Divisão do trabalho
+
+Estimativa minha, **não auditada**:
+
+| Dimensão | Eu | IA |
+|---|---|---|
+| Arquitetura e decisões técnicas | 80% | 20% |
+| Desenvolvimento do código (direcionar, implementar, revisar, corrigir e testar) | 30% | 70% |
+
+Os 30% medem participação no desenvolvimento, **não linhas digitadas**. A autoria das linhas está medida na seção 9.
 
 | Área | Minha atuação | Apoio da IA |
 |---|---|---|
@@ -52,6 +61,12 @@ Trechos das minhas instruções, como foram escritas, e o efeito de cada uma:
 | "Não quero aprovar alterações automaticamente. Estou revisando o código e preciso compreender o que foi feito." | Auditoria arquivo por arquivo |
 | "o projeto utiliza Java 17, não Java 25. Garanta que todos os testes e implementações sejam compatíveis com Java 17." | Correção no build (`2154b04`) |
 | "vamos manter somente o método `PUT`. Remova completamente o PATCH do projeto" | Escopo reduzido (`8f0a401`) |
+
+### Contexto e consumo de tokens
+
+- Mantive o contexto do projeto em arquivos (`AGENTS.md`, spec e status), para não reexplicar a cada sessão.
+- Reduzi o esforço do modelo (`/effort medium`), pedi respostas objetivas e compactei o contexto (`/compact`).
+- Acompanhei o consumo pelo dashboard do OmniRoute.
 
 ## 4. Decisões
 
@@ -165,6 +180,7 @@ A validação final de cada funcionalidade e a revisão antes da entrega são mi
 
 ## 9. Números
 
+- **Código escrito pelo agente** (pergunta do desafio): cerca de **80%** das linhas, pela medição abaixo.
 - **Tempo total aproximado:** cerca de 15 horas de sessões ativas no Claude Code, entre 28 e 30/12/2026 (soma dos intervalos de até 15 minutos entre mensagens; não inclui estudo fora das sessões).
 - **Origem das linhas de código** (383 linhas de Java e SQL, sem imports, comentários e linhas curtas), medida em 30/12/2026:
 

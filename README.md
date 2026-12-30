@@ -166,6 +166,7 @@ Usei agentes de IA como ferramenta de produtividade, com o **OmniRoute** como ro
 
 - **Minha parte:** participei da arquitetura hexagonal e dos contratos, defini e validei as regras de negócio, direcionei os agentes com contexto e documentação oficial, revisei e corrigi o que produziram e validei a aplicação (testes, Swagger e container).
 - **Parte da IA:** redigiu a maior parte do código, cerca de 80% das linhas, além de testes e documentação.
+- **Minha estimativa de participação (não auditada):** 80% nas decisões de arquitetura e técnicas e 30% no desenvolvimento do código, contando direção, implementação, revisão, correção e testes.
 
 Decisões, prompts, erros corrigidos e o método de medição estão no [`AI_USAGE.md`](AI_USAGE.md); as instruções dadas ao agente, no [`AGENTS.md`](AGENTS.md).
 
