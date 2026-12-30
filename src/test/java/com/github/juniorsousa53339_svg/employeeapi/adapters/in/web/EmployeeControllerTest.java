@@ -1,5 +1,54 @@
 package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web;
 
-/** Estrutura preparatória para testes dos contratos HTTP dos cinco endpoints. */
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.transaction.annotation.Transactional;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+/** Testes de integração do contrato HTTP, da requisição até o H2. */
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+@Transactional
 class EmployeeControllerTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    void deveRetornar400QuandoCamposObrigatoriosEstiveremEmBranco() throws Exception {
+        cadastrar("", "", "")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details.length()").value(3));
+    }
+
+    @Test
+    void deveRetornar400QuandoEmailForInvalido() throws Exception {
+        cadastrar("Ana", "ana-sem-arroba", "TI")
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void deveRetornar409QuandoEmailJaEstiverCadastrado() throws Exception {
+        cadastrar("Ana", "ana@empresa.com", "TI");
+
+        cadastrar("Outra Ana", "ANA@empresa.com", "RH")
+                .andExpect(status().isConflict());
+    }
+
+    private ResultActions cadastrar(String name, String email, String department) throws Exception {
+        String body = """
+                {"name":"%s","email":"%s","department":"%s"}""".formatted(name, email, department);
+        return mockMvc.perform(post("/employees")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
+    }
 }
