@@ -8,13 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.test.context.ActiveProfiles;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /** Testes de integração do adaptador de persistência. */
 @DataJpaTest
-@ActiveProfiles("test")
 @Import({EmployeePersistenceAdapter.class, EmployeePersistenceMapper.class})
 class EmployeePersistenceAdapterTest {
 
