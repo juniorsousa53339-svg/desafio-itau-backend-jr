@@ -36,6 +36,16 @@ class EmployeePersistenceAdapterTest {
     }
 
     @Test
+    void deveRemoverColaborador() {
+        Employee salvo = adapter.save(
+                new Employee("Ana", new Email("ana@empresa.com"), "TI"));
+
+        adapter.deleteById(salvo.getId());
+
+        assertThat(adapter.findById(salvo.getId())).isEmpty();
+    }
+
+    @Test
     void deveIdentificarEmailJaCadastradoIgnorandoMaiusculas() {
         adapter.save(new Employee("Ana", new Email("ana@empresa.com"), "TI"));
 

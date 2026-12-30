@@ -9,6 +9,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
+import static org.hamcrest.Matchers.endsWith;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -58,6 +60,16 @@ class EmployeeControllerTest {
 
         cadastrar("Outra Ana", "ANA@empresa.com", "RH")
                 .andExpect(status().isConflict());
+    }
+
+    @Test
+    void deveRemoverColaboradorERetornar404NaSegundaTentativa() throws Exception {
+        String location = localizacaoDeNovoColaborador();
+
+        mockMvc.perform(delete(location)).andExpect(status().isNoContent());
+        mockMvc.perform(delete(location))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.path").value(endsWith(location.substring(location.lastIndexOf('/')))));
     }
 
     @Test
