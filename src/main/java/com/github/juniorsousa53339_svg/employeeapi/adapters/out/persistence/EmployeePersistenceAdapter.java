@@ -1,5 +1,6 @@
 package com.github.juniorsousa53339_svg.employeeapi.adapters.out.persistence;
 
+import lombok.RequiredArgsConstructor;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.out.EmployeeRepositoryPort;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.out.persistence.mapper.EmployeePersistenceMapper;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.out.persistence.repository.SpringDataEmployeeRepository;
@@ -12,16 +13,11 @@ import java.util.Optional;
 
 /** Adaptador de persistência que implementa a porta de saída por meio do Spring Data JPA. */
 @Component
+@RequiredArgsConstructor
 public class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
 
     private final SpringDataEmployeeRepository repository;
     private final EmployeePersistenceMapper mapper;
-
-    public EmployeePersistenceAdapter(SpringDataEmployeeRepository repository,
-                                      EmployeePersistenceMapper mapper) {
-        this.repository = repository;
-        this.mapper = mapper;
-    }
 
     @Override
     public Employee save(Employee employee) {

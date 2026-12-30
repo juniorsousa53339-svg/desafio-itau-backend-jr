@@ -1,5 +1,6 @@
 package com.github.juniorsousa53339_svg.employeeapi.application.service;
 
+import lombok.RequiredArgsConstructor;
 import com.github.juniorsousa53339_svg.employeeapi.application.command.UpdateEmployeeCommand;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.UpdateEmployeeUseCase;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.out.EmployeeRepositoryPort;
@@ -9,13 +10,10 @@ import com.github.juniorsousa53339_svg.employeeapi.domain.model.Email;
 import com.github.juniorsousa53339_svg.employeeapi.domain.model.Employee;
 
 /** Implementação do caso de uso de atualização completa (PUT). */
+@RequiredArgsConstructor
 public class UpdateEmployeeService implements UpdateEmployeeUseCase {
 
     private final EmployeeRepositoryPort employeeRepository;
-
-    public UpdateEmployeeService(EmployeeRepositoryPort employeeRepository) {
-        this.employeeRepository = employeeRepository;
-    }
 
     @Override
     public Employee updateEmployee(UpdateEmployeeCommand command) {

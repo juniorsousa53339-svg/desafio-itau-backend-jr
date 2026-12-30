@@ -1,5 +1,6 @@
 package com.github.juniorsousa53339_svg.employeeapi.domain.model;
 
+import lombok.Getter;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmployeeDataException;
 
 /**
@@ -7,6 +8,7 @@ import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmplo
  * Contém os dados e os comportamentos que fazem parte do modelo de negócio.
  * Esta classe não depende de frameworks de persistência ou de transporte HTTP.
  */
+@Getter
 public class Employee {
 
     private static final int MAX_NAME_LENGTH = 100;
@@ -32,22 +34,6 @@ public class Employee {
         this.name = name;
         this.email = email;
         this.department = department;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public Email getEmail() {
-        return email;
-    }
-
-    public String getDepartment() {
-        return department;
     }
 
     public void updateDetails(String name, Email email, String department) {

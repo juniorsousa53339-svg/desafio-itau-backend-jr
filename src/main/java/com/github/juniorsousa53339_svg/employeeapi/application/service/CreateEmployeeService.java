@@ -1,5 +1,6 @@
 package com.github.juniorsousa53339_svg.employeeapi.application.service;
 
+import lombok.RequiredArgsConstructor;
 import com.github.juniorsousa53339_svg.employeeapi.application.command.CreateEmployeeCommand;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.CreateEmployeeUseCase;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.out.EmployeeRepositoryPort;
@@ -9,13 +10,10 @@ import com.github.juniorsousa53339_svg.employeeapi.domain.model.Employee;
 
 
 /** Implementação do caso de uso de cadastro de colaboradores. */
+@RequiredArgsConstructor
 public class CreateEmployeeService implements CreateEmployeeUseCase {
 
     private final EmployeeRepositoryPort employeeRepository;
-
-    public CreateEmployeeService(EmployeeRepositoryPort employeeRepositoryPort) {
-        this.employeeRepository = employeeRepositoryPort;
-    }
 
     @Override
     public Employee createEmployee(CreateEmployeeCommand command) {
