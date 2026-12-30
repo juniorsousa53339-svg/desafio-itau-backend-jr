@@ -41,7 +41,7 @@ Erros tratados pela aplicação têm `timestamp`, `status`, `error`, `message`, 
 | CA-06 | E-mail único | `CreateEmployeeServiceTest`, `EmployeePersistenceAdapterTest`, `EmployeeControllerTest` |
 | CA-07 | Remover inexistente retorna erro | `EmployeeControllerTest` |
 | CA-08 | API documentada com OpenAPI | `EmployeeApiInfrastructureTest` |
-| CA-09 | Executar via Docker | job `docker` do CI (`scripts/smoke-test.sh`) |
+| CA-09 | Executar via Docker | `scripts/smoke-test.sh` contra o container, localmente e no job `docker` do CI |
 | CA-10 | Atualizar com PUT | `EmployeeControllerTest`, `EmployeeTest` |
 
 ## Decisões

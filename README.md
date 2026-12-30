@@ -1,5 +1,7 @@
 # Employee API
 
+[![CI](https://github.com/juniorsousa53339-svg/desafio-itau-backend-jr/actions/workflows/ci.yml/badge.svg)](https://github.com/juniorsousa53339-svg/desafio-itau-backend-jr/actions/workflows/ci.yml)
+
 API REST interna para gerenciar colaboradores, desenvolvida para um desafio técnico de Engenheiro(a) de Software Júnior (Banco Itaú) com **Java 17**, **Spring Boot**, **DDD** e **Arquitetura Hexagonal**.
 
 ## Funcionalidades
@@ -28,10 +30,17 @@ Java 17 · Spring Boot 4.2.1 · Spring Data JPA · H2 em memória · Flyway · B
 
 ## Arquitetura
 
-```text
-HTTP → adapters/in/web → application (casos de uso) → domain
-                                  ↓ porta de saída
-                         adapters/out/persistence → H2
+Hexagonal (Ports & Adapters): as dependências apontam para o centro.
+
+```mermaid
+flowchart LR
+    C([Cliente HTTP]) --> W[adapters/in/web<br/>Controller]
+    W --> PI{{Portas de entrada}}
+    PI --- S[application<br/>Services]
+    S --> D((domain<br/>Employee, Email))
+    S --> PO{{Porta de saída}}
+    P[adapters/out/persistence<br/>Adapter JPA] -. implementa .-> PO
+    P --> H[(H2)]
 ```
 
 ```text
@@ -43,9 +52,15 @@ src/main/java/.../employeeapi/
 └── infrastructure/    configuração (beans dos casos de uso e OpenAPI)
 ```
 
-- O domínio não depende de Spring nem de JPA; a entidade JPA é uma classe separada.
-- Os casos de uso não têm anotações do Spring: são registrados em `UseCaseConfig`.
-- O controller apenas converte HTTP e delega.
+### Decisões e motivos
+
+| Decisão | Motivo | Custo aceito |
+|---|---|---|
+| Entidade JPA separada de `Employee` | Domínio sem JPA | Um mapper a mais |
+| Services sem anotações do Spring, registrados em `UseCaseConfig` | Testar com `new` e um repositório falso | Um método de configuração por caso de uso |
+| `Email` como value object | Validação e normalização em um só lugar | Conversão nas bordas |
+| Unicidade no service e no banco | Mensagem clara e proteção contra cadastros simultâneos | Regra verificada duas vezes |
+| Só `PUT` para atualizar | Evitar a semântica de `null` do `PATCH` | O cliente envia todos os campos |
 
 ## Como executar
 
@@ -134,7 +149,7 @@ São 18 testes. O relatório de cobertura fica em `target/site/jacoco/index.html
 
 ## Docker
 
-O projeto tem `Dockerfile` (multi-stage, usuário sem privilégios) e `docker-compose.yml`. O CI constrói a imagem, sobe o Compose e roda `scripts/smoke-test.sh` contra o container.
+O projeto tem `Dockerfile` (multi-stage, usuário sem privilégios) e `docker-compose.yml`. Validado localmente com `bash scripts/smoke-test.sh` após o `up`. O CI também constrói a imagem, sobe o Compose e roda `scripts/smoke-test.sh` contra o container.
 
 ```bash
 docker compose up -d --build
@@ -147,7 +162,12 @@ O [GitHub Actions](.github/workflows/ci.yml) roda a cada push e pull request: bu
 
 ## Desenvolvimento com IA
 
-Usei agentes de IA com o **OmniRoute** como roteador de modelos (NVIDIA, Claude Code e ChatGPT). A maior parte das linhas de código foi gravada por agentes (cerca de 81%); as regras de negócio, a configuração inicial e as decisões de arquitetura foram construídas em conjunto. Detalhes, decisões e erros corrigidos estão no [`AI_USAGE.md`](AI_USAGE.md); as instruções dadas ao agente, no [`AGENTS.md`](AGENTS.md).
+Usei agentes de IA como ferramenta de produtividade, com o **OmniRoute** como roteador de modelos (NVIDIA, Claude Code e ChatGPT).
+
+- **Minha parte:** participei da arquitetura hexagonal e dos contratos, defini e validei as regras de negócio, direcionei os agentes com contexto e documentação oficial, revisei e corrigi o que produziram e validei a aplicação (testes, Swagger e container).
+- **Parte da IA:** redigiu a maior parte do código, cerca de 80% das linhas, além de testes e documentação.
+
+Decisões, prompts, erros corrigidos e o método de medição estão no [`AI_USAGE.md`](AI_USAGE.md); as instruções dadas ao agente, no [`AGENTS.md`](AGENTS.md).
 
 ## Documentos
 

@@ -1,5 +1,7 @@
 # Diário de desenvolvimento com agentes
 
+> Usei agentes de IA para ganhar produtividade na implementação. Participei da arquitetura e dos contratos, defini e validei as regras de negócio, direcionei os agentes, revisei o resultado e respondo pelo que foi entregue. Os números da seção 9 mostram o quanto do código foi redigido por IA.
+
 ## 1. Setup
 
 - **Ferramentas e modelos:** Claude Code no terminal Linux e IntelliJ IDEA. O **OmniRoute** foi usado como roteador de modelos, com acesso a modelos da NVIDIA, ao Claude Code e ao ChatGPT. As transcrições das sessões registram modelos Gemini, GPT, MAI Code, Grok e Claude; a fase final foi feita com Claude Sonnet 5.6.
@@ -16,16 +18,17 @@
 
 ## 2. Divisão do trabalho
 
-| Parte | Quem fez | Como |
+| Área | Minha atuação | Apoio da IA |
 |---|---|---|
-| Regras de negócio | Ambos | Discutimos; a decisão final foi minha |
-| Arquitetura e decisões técnicas | Ambos | O agente propôs alternativas; eu escolhi |
-| Configuração inicial do Spring Boot | Ambos | Versões e dependências definidas em conjunto |
-| Contratos, interfaces, ports e DTOs | Principalmente a IA | Gerados a partir da spec |
-| Domínio, casos de uso e persistência | Ambos | Implementação majoritariamente por agentes; participei das regras e escrevi trechos da persistência e do `Email` |
-| Web, tratamento de erros e testes | Principalmente a IA | Revisei antes de commitar |
-| Lombok, remoção do PATCH, CI e documentação | Principalmente a IA | Tarefas repetitivas, sob minha direção |
-| Comandos Git e commits | Eu | Controlo o que entra no histórico |
+| Arquitetura hexagonal e pacotes | Participei da definição das camadas, da estrutura de pacotes e das dependências permitidas | Propôs desenhos e explicou os custos |
+| Contratos (HTTP, ports, DTOs) | Participei da definição, revisei e aprovei; decidi manter só o `PUT` | Redigiu a maior parte |
+| Regras de negócio | Defini e validei o que entra no domínio e o que fica de fora | Comparou com o PRD e apontou riscos |
+| Direcionamento dos agentes | Escrevi os prompts, mantive o contexto (`AGENTS.md`) e exigi documentação oficial de Java e Spring | Seguiu as instruções e consultou as fontes |
+| Configuração do Spring Boot | Versões e dependências definidas em conjunto | Ajustes de build |
+| Implementação | Participei das regras, escrevi trechos da persistência e do `Email` e apontei correções | Redigiu a maior parte |
+| Testes | Escrevi os primeiros, defini o foco no essencial e executei a suíte | Escreveu a maior parte |
+| Validação | Testei os endpoints no Swagger, subi o container e rodei o teste de contrato | Criou o script de verificação |
+| Entrega | Separei os commits por funcionalidade e faço a revisão final | Preparou os agrupamentos |
 
 ---
 
@@ -37,6 +40,18 @@
 4. **Revisão:** pedi uma auditoria contra o desafio e separei o resultado em commits por funcionalidade, lendo o diff de cada um.
 
 **Aprovava** quando entendia a mudança e ela respeitava as camadas e o escopo. **Rejeitava** quando ampliava o escopo, mudava a stack ou chegava grande demais para revisar.
+
+### Como direcionei o agente
+
+Trechos das minhas instruções, como foram escritas, e o efeito de cada uma:
+
+| Instrução | Efeito |
+|---|---|
+| "lembrando que eu n quero que vc altere nada sem me explicar e ter minha aprovação" | O agente passou a explicar antes de alterar |
+| "Quero priorizar os testes mais relevantes e importantes" | Poucos testes, ligados aos critérios de aceite |
+| "Não quero aprovar alterações automaticamente. Estou revisando o código e preciso compreender o que foi feito." | Auditoria arquivo por arquivo |
+| "o projeto utiliza Java 17, não Java 25. Garanta que todos os testes e implementações sejam compatíveis com Java 17." | Correção no build (`2154b04`) |
+| "vamos manter somente o método `PUT`. Remova completamente o PATCH do projeto" | Escopo reduzido (`8f0a401`) |
 
 ## 4. Decisões
 
@@ -129,27 +144,37 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 
 ## 7. Como verifiquei o código gerado
 
-- Leitura do diff antes dos commits. Foi assim que um `findById` devolvendo sempre vazio foi pego antes de entrar no histórico.
-- `./mvnw clean verify` com 18 testes; o agente também compilou e testou cada um dos commits de `8f0a401` a `093137d` isoladamente.
-- Chamadas HTTP com a aplicação rodando, incluindo oito cadastros simultâneos com o mesmo e-mail (um `201`, sete `409`), antes da divisão dos commits.
+- **Revisão de diffs** antes dos commits, grupo por grupo. Numa delas, o agente apontou um `findById` que devolvia sempre vazio, e corrigi antes de commitar.
+- **Testes unitários e de integração:** executei a suíte, hoje com 18 testes (`./mvnw clean verify`).
+- **Validação manual:** testei os endpoints pelo Swagger UI.
+- **Container:** subi a aplicação com Docker Compose e rodei `scripts/smoke-test.sh`, com nove verificações e nenhuma falha.
+- **CI:** o GitHub Actions repete o build, os testes e o teste em container a cada push.
+- **Apoio do agente:** compilou e testou isoladamente cada commit de `8f0a401` a `093137d` e disparou oito cadastros simultâneos com o mesmo e-mail (um `201`, sete `409`).
+
+A validação final de cada funcionalidade e a revisão antes da entrega são minha responsabilidade.
+
+---
 
 ## 8. O que eu não deleguei, e por quê
 
+- **Decisões de escopo, versões e regras de negócio:** sou eu quem precisa defendê-las.
+- **Aprovação do código:** nada foi commitado sem eu receber o grupo para revisar.
 - **Commits e push:** são o registro do que aceitei.
-- **Decisões de escopo e versões:** sou eu quem precisa defendê-las.
+
+---
 
 ## 9. Números
 
-- **Tempo total aproximado:** _a preencher_ (as sessões registradas vão de 28 a 30/12/2026)
-- **Origem das linhas de código** (394 linhas de Java e SQL, sem imports, comentários e linhas curtas), medida em 30/12/2026:
+- **Tempo total aproximado:** cerca de 15 horas de sessões ativas no Claude Code, entre 28 e 30/12/2026 (soma dos intervalos de até 15 minutos entre mensagens; não inclui estudo fora das sessões).
+- **Origem das linhas de código** (383 linhas de Java e SQL, sem imports, comentários e linhas curtas), medida em 30/12/2026:
 
 | Origem | Produção | Testes | Total |
 |---|---|---|---|
-| Gravada diretamente por um agente | 204 | 114 | **81%** |
-| Mostrada no chat antes de entrar no código | 33 | 15 | **12%** |
-| Sem correspondência nos registros da IA | 28 | 0 | **7%** |
+| Gravada diretamente por um agente | 199 | 109 | **80%** |
+| Mostrada no chat antes de entrar no código | 31 | 15 | **12%** |
+| Sem correspondência nos registros da IA | 29 | 0 | **8%** |
 
-**Método:** comparei cada linha atual com o texto produzido pelos agentes nas transcrições locais do Claude Code. É uma aproximação: linhas genéricas podem coincidir, a terceira categoria inclui código gerado por Initializr ou IDE, e o que foi escrito em outras ferramentas não aparece. A medida é de quem redigiu as linhas, não de quem decidiu o que elas fazem.
+**Método:** comparei cada linha atual com o texto produzido pelos agentes nas transcrições locais do Claude Code. É uma aproximação: linhas genéricas podem coincidir, a terceira categoria inclui código gerado por Initializr ou IDE, e o que foi escrito em outras ferramentas não aparece. A medida é de quem redigiu as linhas, não de quem decidiu o que elas fazem: as decisões estão nas seções 2 a 5.
 
 ---
 
