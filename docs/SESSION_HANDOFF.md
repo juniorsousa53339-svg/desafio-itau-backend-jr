@@ -2,8 +2,8 @@
 
 Atualizado em 30/12/2026.
 
-- **Estado:** funcionalidades e testes concluídos na `develop`; documentação em revisão.
-- **Próximo passo:** revisar os documentos, commits, CI e merge na `main`. Docker já validado localmente.
+- **Estado:** funcionalidades, testes e documentação ajustados na `develop`.
+- **Próximo passo:** revisão do código pelo desenvolvedor, pacote por pacote; depois, merge na `main`, CI e Docker em clone limpo.
 - **Pendências:** ver `PROJECT_STATUS.md`.
-- **Regras:** não commitar sem autorização; não ampliar o escopo; manter Java 17.
+- **Regras:** não implementar nada novo durante a revisão sem aprovação; não commitar sem autorização; manter Java 17.
 - **Antes de continuar:** conferir `git status` e o código. Se um documento divergir do código, o código vale.

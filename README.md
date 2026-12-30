@@ -4,6 +4,42 @@
 
 API REST interna para gerenciar colaboradores, desenvolvida para um desafio técnico de Engenheiro(a) de Software Júnior (Banco Itaú) com **Java 17**, **Spring Boot**, **DDD** e **Arquitetura Hexagonal**.
 
+## Começo rápido
+
+Com Docker (não precisa de JDK):
+
+```bash
+git clone https://github.com/juniorsousa53339-svg/desafio-itau-backend-jr.git
+cd desafio-itau-backend-jr
+docker compose up -d --build
+```
+
+Depois abra o **Swagger UI: http://localhost:8080/swagger-ui.html**. O primeiro build demora mais, porque baixa as dependências. Para encerrar: `docker compose down`.
+
+### Roteiro de teste pelo Swagger
+
+Em cada operação, clique em **Try it out**, preencha e clique em **Execute**.
+
+| Passo | Operação | Entrada | Esperado |
+|---|---|---|---|
+| 1 | `POST /employees` | `{"name":"Arnaldo Pereira","email":"arnaldo@banco.com.br","department":"Arquitetura"}` | `201` e o `id` gerado |
+| 2 | `GET /employees` | — | `200` com o colaborador |
+| 3 | `POST /employees` | o mesmo corpo do passo 1 | `409` e-mail duplicado |
+| 4 | `POST /employees` | `{"name":"","email":"invalido","department":""}` | `400` com os campos em `details` |
+| 5 | `PUT /employees/{id}` | o `id` do passo 1 e outro departamento | `200` |
+| 6 | `DELETE /employees/{id}` | o `id` do passo 1 | `204` |
+| 7 | `DELETE /employees/{id}` | o mesmo `id` | `404` |
+
+## Diferenciais do desafio
+
+| Diferencial | Onde ver |
+|---|---|
+| Docker Compose | [`docker-compose.yml`](docker-compose.yml) |
+| CI com teste da aplicação em container | [`ci.yml`](.github/workflows/ci.yml) |
+| Cobertura de testes (JaCoCo) | `target/site/jacoco/index.html` e artefato do CI |
+| Migrations (Flyway, com H2) | [`db/migration`](src/main/resources/db/migration) |
+| Skills reutilizadas no projeto | [`.claude/skills/`](.claude/skills/), explicadas no [`AI_USAGE.md`](AI_USAGE.md) |
+
 ## Funcionalidades
 
 | Método | Endpoint | Função | Sucesso |
@@ -18,13 +54,14 @@ API REST interna para gerenciar colaboradores, desenvolvida para um desafio téc
 ### Regras de negócio
 
 - Nome (até 100 caracteres), e-mail (até 150) e departamento (até 50) são obrigatórios.
+- Espaços no início e no fim do nome e do departamento são removidos.
 - O e-mail precisa ter formato válido e é guardado em minúsculas.
 - Dois colaboradores não podem ter o mesmo e-mail. A regra é verificada no caso de uso e garantida por `UNIQUE` no banco.
 - O domínio do e-mail não é restrito, porque o PRD exige apenas formato válido e unicidade.
 
 ## Tecnologias
 
-Java 17 · Spring Boot 4.2.1 · Spring Data JPA · H2 em memória · Flyway · Bean Validation · springdoc (Swagger) · Lombok · Maven Wrapper · JUnit 5, AssertJ e Mockito · JaCoCo · GitHub Actions
+Java 17 · Spring Boot 4.2.1 · Spring Data JPA · H2 em memória · Flyway · Bean Validation · springdoc (Swagger) · Lombok · Maven Wrapper · JUnit 5, AssertJ e Mockito · Actuator · JaCoCo · Docker · GitHub Actions
 
 > O desafio cita Spring Boot 3.x; o uso da versão 4.2.1 foi autorizado pela pessoa responsável pelo teste.
 
@@ -62,21 +99,30 @@ src/main/java/.../employeeapi/
 | Unicidade no service e no banco | Mensagem clara e proteção contra cadastros simultâneos | Regra verificada duas vezes |
 | Só `PUT` para atualizar | Evitar a semântica de `null` do `PATCH` | O cliente envia todos os campos |
 
-## Como executar
+## Executar sem Docker
 
 Pré-requisitos: JDK 17 e Git.
 
 ```bash
-git clone https://github.com/juniorsousa53339-svg/desafio-itau-backend-jr.git
-cd desafio-itau-backend-jr
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
+
+No Windows (PowerShell):
+
+```powershell
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=h2"
+```
+
+Se a porta 8080 estiver ocupada, acrescente `-Dspring-boot.run.arguments=--server.port=8081` e use essa porta nos endereços.
 
 O perfil `h2` habilita o Swagger e o console do banco. Sem ele, a API funciona e os dois ficam desligados.
 
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - OpenAPI: http://localhost:8080/v3/api-docs
+- Saúde da aplicação (Actuator): http://localhost:8080/actuator/health
 - Console H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:employeeapi`, usuário `sa`, sem senha)
+
+O console H2 é para a execução sem Docker: por padrão ele recusa conexões vindas de fora do container.
 
 Os dados ficam em memória e **são perdidos quando a aplicação encerra**.
 
@@ -137,23 +183,24 @@ Somente os testes:
 ./mvnw clean verify
 ```
 
-São 18 testes. O relatório de cobertura fica em `target/site/jacoco/index.html`.
+São 20 testes. O relatório de cobertura fica em `target/site/jacoco/index.html`.
 
 | Nível | O que verifica |
 |---|---|
 | Domínio | invariantes de `Employee` e `Email` |
-| Caso de uso (Mockito) | não salva e-mail duplicado |
-| Persistência (H2) | salvar, buscar, remover e unicidade |
+| Casos de uso (Mockito) | cadastro válido, e-mail duplicado e remoção de inexistente |
+| Persistência (H2) | o banco rejeita e-mail duplicado |
 | HTTP (MockMvc) | contrato dos endpoints e códigos de erro |
-| Documentação | endpoints obrigatórios no OpenAPI |
+| Documentação | endpoints obrigatórios e status no OpenAPI |
+
+Os critérios de aceite e o teste de cada um estão na [especificação](docs/spec.md).
 
 ## Docker
 
-O projeto tem `Dockerfile` (multi-stage, usuário sem privilégios) e `docker-compose.yml`. Validado localmente com `bash scripts/smoke-test.sh` após o `up`. O CI também constrói a imagem, sobe o Compose e roda `scripts/smoke-test.sh` contra o container.
+O [`Dockerfile`](Dockerfile) é multi-stage e roda com usuário sem privilégios. O Compose ativa o perfil `h2` e publica a porta apenas em `127.0.0.1`. O CI constrói a imagem, sobe o Compose e roda `scripts/smoke-test.sh` contra o container. Para repetir localmente, com a aplicação no ar:
 
 ```bash
-docker compose up -d --build
-docker compose down
+bash scripts/smoke-test.sh
 ```
 
 ## CI
@@ -164,11 +211,19 @@ O [GitHub Actions](.github/workflows/ci.yml) roda a cada push e pull request: bu
 
 Usei agentes de IA como ferramenta de produtividade, com o **OmniRoute** como roteador de modelos (NVIDIA, Claude Code e ChatGPT).
 
-- **Minha parte:** participei da arquitetura hexagonal e dos contratos, defini e validei as regras de negócio, direcionei os agentes com contexto e documentação oficial, revisei e corrigi o que produziram e validei a aplicação (testes, Swagger e container).
-- **Parte da IA:** redigiu a maior parte do código, cerca de 80% das linhas, além de testes e documentação.
-- **Minha estimativa de participação (não auditada):** 80% nas decisões de arquitetura e técnicas e 30% no desenvolvimento do código, contando direção, implementação, revisão, correção e testes.
+**Minha participação**
 
-Decisões, prompts, erros corrigidos e o método de medição estão no [`AI_USAGE.md`](AI_USAGE.md); as instruções dadas ao agente, no [`AGENTS.md`](AGENTS.md).
+- **Arquitetura e decisões:** participei do desenho hexagonal e dos contratos, mantive o Spring Boot 4.2.1 e reduzi a atualização a um `PUT`.
+- **Regras de negócio:** defini e validei o que entra no domínio e o que fica de fora.
+- **Direcionamento técnico:** escrevi os prompts e o contexto do agente e exigi documentação oficial.
+- **Correções:** barrei a troca para Java 25 e pedi o enxugamento de testes redundantes.
+- **Revisão e validação:** revisei grupos de alterações antes dos commits, testei pelo Swagger e subi o container.
+
+**Participação da IA:** redigiu a maior parte do código, dos testes e da documentação.
+
+Minha estimativa (não auditada) é de **80% nas decisões de arquitetura e técnicas** e **30% no desenvolvimento do código, com 70% da IA**, contando direção, implementação, revisão, correção e testes. Isso é participação, não autoria de linhas: a medição por linha está na seção 9 do [`AI_USAGE.md`](AI_USAGE.md).
+
+As instruções dadas ao agente estão no [`AGENTS.md`](AGENTS.md). [`CLOUD.md`](CLOUD.md) e a pasta [`cloud/`](cloud/README.md) guardam o contexto e os papéis dos agentes; não são infraestrutura de nuvem.
 
 ## Documentos
 

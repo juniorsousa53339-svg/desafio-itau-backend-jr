@@ -27,17 +27,18 @@ Estimativa minha, **não auditada**:
 
 Os 30% medem participação no desenvolvimento, **não linhas digitadas**. A autoria das linhas está medida na seção 9.
 
-| Área | Minha atuação | Apoio da IA |
+| Parte do projeto | Quem fez | Por quê (minha atuação e apoio da IA) |
 |---|---|---|
-| Arquitetura hexagonal e pacotes | Participei da definição das camadas, da estrutura de pacotes e das dependências permitidas | Propôs desenhos e explicou os custos |
-| Contratos (HTTP, ports, DTOs) | Participei da definição, revisei e aprovei; decidi manter só o `PUT` | Redigiu a maior parte |
-| Regras de negócio | Defini e validei o que entra no domínio e o que fica de fora | Comparou com o PRD e apontou riscos |
-| Direcionamento dos agentes | Escrevi os prompts, mantive o contexto (`AGENTS.md`) e exigi documentação oficial de Java e Spring | Seguiu as instruções e consultou as fontes |
-| Configuração do Spring Boot | Versões e dependências definidas em conjunto | Ajustes de build |
-| Implementação | Participei das regras, escrevi trechos da persistência e do `Email` e apontei correções | Redigiu a maior parte |
-| Testes | Escrevi os primeiros, defini o foco no essencial e executei a suíte | Escreveu a maior parte |
-| Validação | Testei os endpoints no Swagger, subi o container e rodei o teste de contrato | Criou o script de verificação |
-| Entrega | Separei os commits por funcionalidade e faço a revisão final | Preparou os agrupamentos |
+| Arquitetura hexagonal e pacotes | Ambos | Participei da definição das camadas e dependências; a IA propôs desenhos e explicou os custos |
+| Contratos (HTTP, ports, DTOs) | Ambos | Revisei, aprovei e decidi manter só o `PUT`; a IA redigiu a maior parte |
+| Regras de negócio | Ambos | Defini e validei o que entra no domínio; a IA comparou com o PRD e apontou riscos |
+| Contexto e prompts do agente | Ambos | Dei as instruções e exigi documentação oficial; a IA redigiu arquivos de contexto |
+| Configuração do Spring Boot | Ambos | Definimos versões e dependências; a IA ajustou o build |
+| Implementação | Ambos | Participei das regras, escrevi trechos da persistência e do `Email` e apontei correções; a IA redigiu a maior parte |
+| Testes | Ambos | Escrevi os primeiros, defini o foco no essencial e executei a suíte; a IA escreveu a maior parte |
+| Script de verificação | Agente | Pedi uma conferência repetível; a IA escreveu o script |
+| Validação manual | Eu | Testei os endpoints no Swagger, subi o container e rodei o teste de contrato |
+| Commits e push | Eu | Separei por funcionalidade, com agrupamentos preparados pela IA |
 
 ---
 
@@ -79,6 +80,8 @@ Trechos das minhas instruções, como foram escritas, e o efeito de cada uma:
 | 5 | Beans dos casos de uso | Registrar em `UseCaseConfig`, sem `@Service` | Aceitar | Manter a aplicação sem Spring | `a558ee3` |
 | 6 | Lombok | Só `@Getter` e `@RequiredArgsConstructor` | Aceitar | `@Setter` permitiria pular as validações | `2625dce` |
 | 7 | Histórico | Commits por funcionalidade, sem reescrever o que já foi publicado | Aceitar | Histórico legível e verdadeiro | `8f0a401`–`093137d` |
+| 8 | Status HTTP no Swagger | Anotar o controller com `@ApiResponse` | Questionei se o tratamento de exceções já não fazia isso e aceitei após a explicação | O handler define o comportamento; as anotações documentam o contrato | `06e541d` |
+| 9 | Quantidade de testes | Acrescentar testes unitários | Manter só os necessários para os critérios e o desafio | Evitar testes redundantes ou que só verificam mock | `d52da18` |
 
 ## 5. Intervenções
 
@@ -113,6 +116,12 @@ Trechos das minhas instruções, como foram escritas, e o efeito de cada uma:
 - **Como percebi:** ao ler os comandos propostos.
 - **Como corrigi:** passei a digitar todos os commits, em português.
 - **Para não repetir:** regra no `AGENTS.md` e na skill `git-commit-assistant`.
+
+### 6. Testes redundantes
+- **O que o agente fez:** propôs e escreveu testes que repetiam o que os testes HTTP já cobriam, um deles verificando só a chamada ao mock.
+- **Como percebi:** ao acompanhar a proposta, pedi que não enchesse o projeto de testes desnecessários.
+- **Como corrigi:** pedi uma análise da suíte contra o desafio; os redundantes foram retirados.
+- **Commit:** `d52da18`
 
 ## 6. Prompts
 
@@ -160,7 +169,7 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 ## 7. Como verifiquei o código gerado
 
 - **Revisão de diffs** antes dos commits, grupo por grupo. Numa delas, o agente apontou um `findById` que devolvia sempre vazio, e corrigi antes de commitar.
-- **Testes unitários e de integração:** executei a suíte, hoje com 18 testes (`./mvnw clean verify`).
+- **Testes unitários e de integração:** executei a suíte; a versão atual tem 20 testes (`./mvnw clean verify`).
 - **Validação manual:** testei os endpoints pelo Swagger UI.
 - **Container:** subi a aplicação com Docker Compose e rodei `scripts/smoke-test.sh`, com nove verificações e nenhuma falha.
 - **CI:** o GitHub Actions repete o build, os testes e o teste em container a cada push.
@@ -182,6 +191,7 @@ A validação final de cada funcionalidade e a revisão antes da entrega são mi
 
 - **Código escrito pelo agente** (pergunta do desafio): cerca de **80%** das linhas, pela medição abaixo.
 - **Tempo total aproximado:** cerca de 15 horas de sessões ativas no Claude Code, entre 28 e 30/12/2026 (soma dos intervalos de até 15 minutos entre mensagens; não inclui estudo fora das sessões).
+- **Ajustes finais:** depois da medição abaixo, o agente implementou anotações do Swagger, `@Size`, remoção de espaços, testes e documentação, com a minha autorização. A tabela não inclui essas linhas.
 - **Origem das linhas de código** (383 linhas de Java e SQL, sem imports, comentários e linhas curtas), medida em 30/12/2026:
 
 | Origem | Produção | Testes | Total |
