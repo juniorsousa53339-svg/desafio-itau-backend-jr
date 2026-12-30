@@ -14,7 +14,7 @@ fi
 echo "OK     build e testes"
 
 java -XX:-UseContainerSupport -jar target/*.jar \
-    --spring.profiles.active=h2 --server.port="$PORT" > "$LOG" 2>&1 &
+    --server.port="$PORT" > "$LOG" 2>&1 &
 APP_PID=$!
 trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
 
