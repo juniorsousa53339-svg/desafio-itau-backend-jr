@@ -2,11 +2,12 @@ package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 /** Contrato HTTP para criação de colaboradores. */
 public record CreateEmployeeRequest(
-        @NotBlank String name,
-        @NotBlank @Email String email,
-        @NotBlank String department
+        @NotBlank @Size(max = 100) String name,
+        @NotBlank @Email @Size(max = 150) String email,
+        @NotBlank @Size(max = 50) String department
 ) {
 }
