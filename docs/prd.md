@@ -22,7 +22,6 @@ Disponibilizar uma API interna para cadastrar, listar e remover colaboradores, s
 - Cadastro de colaborador.
 - Listagem de colaboradores.
 - Atualização integral de colaborador (PUT).
-- Atualização parcial de colaborador (PATCH).
 - Remoção de colaborador.
 
 ## Fora de escopo
@@ -43,7 +42,6 @@ Disponibilizar uma API interna para cadastrar, listar e remover colaboradores, s
 | GET | `/employees` | Listar colaboradores |
 | POST | `/employees` | Cadastrar colaborador |
 | PUT | `/employees/{id}` | Atualizar colaborador integralmente |
-| PATCH | `/employees/{id}` | Atualizar colaborador parcialmente |
 | DELETE | `/employees/{id}` | Remover colaborador |
 
 ## Modelo Employee

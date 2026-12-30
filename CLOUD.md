@@ -32,7 +32,7 @@ Construir uma API RESTful interna para cadastrar, listar e remover colaboradores
 - Bean Validation (`jakarta.validation`).
 - Swagger/OpenAPI interativo.
 - Execução containerizada via Docker / Docker Compose.
-- Endpoints: `GET /employees`, `POST /employees`, `PUT /employees/{id}`, `PATCH /employees/{id}` e `DELETE /employees/{id}`.
+- Endpoints: `GET /employees`, `POST /employees`, `PUT /employees/{id}`, e `DELETE /employees/{id}`.
 - Campos obrigatórios: `name`, `email` e `department`.
 - E-mail válido e estritamente único.
 - Testes unitários com JUnit 5 e Mockito cobrindo regras de negócio e critérios de aceitação.
@@ -63,7 +63,7 @@ Os agentes devem consultar estritamente:
 
 ## Próximos Passos (Fase 2B)
 
-1. Fechar o contrato HTTP e a semântica de PATCH.
+1. Fechar o contrato HTTP.
 2. Implementar `Employee`, `Email` e invariantes de domínio.
 3. Implementar use cases e ports de persistência.
 4. Implementar adaptadores JPA e HTTP com exception handling.
@@ -75,5 +75,4 @@ Os agentes devem consultar estritamente:
 - Mantém-se Spring Boot 4.2.1.
 - Requests e Commands permanecem separados por operação nesta etapa.
 - `EmployeeResponse` mantém `Long id` como identificador público interno.
-- PUT substitui os dados obrigatórios; PATCH atualiza apenas campos informados.
-- O campo omitido em PATCH é preservado; a regra para `null` deve ser confirmada antes da implementação.
+- PUT substitui os dados obrigatórios.

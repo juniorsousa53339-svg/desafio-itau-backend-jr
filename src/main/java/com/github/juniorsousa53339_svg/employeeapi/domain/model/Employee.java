@@ -50,21 +50,6 @@ public class Employee {
         return department;
     }
 
-    public void updateName(String name) {
-        validateName(name);
-        this.name = name;
-    }
-
-    public void updateEmail(Email email) {
-        validateEmail(email);
-        this.email = email;
-    }
-
-    public void updateDepartment(String department) {
-        validateDepartment(department);
-        this.department = department;
-    }
-
     public void updateDetails(String name, Email email, String department) {
         validateName(name);
         validateEmail(email);

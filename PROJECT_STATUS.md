@@ -50,7 +50,7 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 - [ ] Implementar controller REST, DTOs completos, mappers e exception handler.
 - [ ] Implementar entidade JPA, repositório Spring Data e adaptador de persistência.
 - [ ] Implementar unicidade do e-mail com verificação da aplicação e constraint no banco.
-- [ ] Implementar PUT/PATCH e fechar os contratos HTTP.
+- [ ] Implementar PUT e fechar os contratos HTTP.
 - [ ] Implementar testes unitários e de integração dos critérios CA-01 a CA-11.
 - [ ] Validar Docker, Docker Compose, H2 e pipeline em execução.
 - [x] Validar Swagger UI/OpenAPI em execução local com perfil H2.
@@ -74,7 +74,7 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 6. **OmniRoute:** Documentado como serviço local de roteamento do ambiente, sem confundir com orquestrador de arquivos markdown do projeto.
 7. **Requests e Commands:** DTOs separados por operação; Commands transportam dados mínimos da aplicação.
 8. **Identificador público:** manter `Long id` no `EmployeeResponse` nesta API interna. Ocultar o ID não substitui autorização ou controle de acesso.
-9. **PATCH:** preservar campos omitidos; campos informados devem ser validados. Confirmar o tratamento de `null` antes da implementação.
+9. **Atualização:** somente PUT; o PATCH foi removido.
 
 ---
 
@@ -89,7 +89,7 @@ H2 configurado como único banco suportado para aplicação, testes e Docker. O 
 > A documentação e configuração de H2 foram ajustadas; testes de configuração estão vazios por decisão do desenvolvedor. Não houve execução de testes nesta etapa. OpenJ9 não está configurado; o runtime é Eclipse Temurin no Docker e o JDK instalado localmente.
 >
 > **Próxima fase: implementar a lógica de negócio:**
-> 1. Confirmar contrato HTTP e semântica de PATCH antes de escrever endpoints.
+> 1. Confirmar contrato HTTP e regras do PUT antes de escrever endpoints.
 > 2. Implementar `Employee`, `Email` e exceções de domínio.
 > 3. Implementar casos de uso, adaptadores JPA e HTTP.
 > 4. Implementar testes comportamentais dos critérios CA-01 a CA-11.

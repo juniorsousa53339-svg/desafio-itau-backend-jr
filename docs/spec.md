@@ -2,7 +2,7 @@
 
 ## Status
 
-Especificação atualizada para a arquitetura aprovada, incluindo PUT e PATCH.
+Especificação atualizada para a arquitetura aprovada, incluindo PUT.
 
 ## Objetivo técnico
 
@@ -47,13 +47,6 @@ Comportamento esperado:
 - Rejeitar e-mail já utilizado por outro colaborador.
 - Retornar erro consistente quando o ID não existir.
 
-### Atualizar colaborador com PATCH
-
-- Atualizar somente os campos informados.
-- Preservar os campos não informados.
-- Rejeitar valores inválidos e e-mail utilizado por outro colaborador.
-- Retornar erro consistente quando o ID não existir.
-
 ### Remover colaborador
 
 Comportamento esperado:
@@ -67,18 +60,11 @@ Comportamento esperado:
 - `POST /employees`: `201 Created` e recomendação de `Location` para o recurso criado.
 - `GET /employees`: `200 OK`, incluindo coleção vazia como `[]`.
 - `PUT /employees/{id}`: `200 OK` após substituição completa.
-- `PATCH /employees/{id}`: `200 OK` após atualização parcial.
 - `DELETE /employees/{id}`: `204 No Content` após remoção.
 - Dados inválidos: `400 Bad Request`.
 - Colaborador inexistente: `404 Not Found`.
 - E-mail duplicado: `409 Conflict`.
 - Erros devem usar um formato público consistente, sem stack trace ou detalhes de SQL.
-
-### Semântica do PATCH
-
-- Campos não informados devem ser preservados.
-- Campos informados devem respeitar Bean Validation e as invariantes do domínio.
-- A diferença entre ausência e `null` deve ser decidida explicitamente antes da implementação do DTO.
 
 ## Regras de domínio
 
@@ -113,7 +99,6 @@ A direção de dependências deve apontar para o domínio. O domínio não deve 
 | CA-08 | API é documentada com OpenAPI | Verificação da documentação e endpoint Swagger |
 | CA-09 | Aplicação executa via Docker | Verificação de build e execução do container |
 | CA-10 | É possível atualizar integralmente via PUT | Teste do caso de uso e integração HTTP |
-| CA-11 | É possível atualizar parcialmente via PATCH | Teste do caso de uso e integração HTTP |
 
 ## Decisões registradas
 
@@ -122,8 +107,7 @@ A direção de dependências deve apontar para o domínio. O domínio não deve 
 - Flyway será usado para migrations.
 - Requests serão separados por operação; Commands serão separados por caso de uso.
 - `EmployeeResponse` manterá `Long id` nesta API interna.
-- PUT exige todos os campos obrigatórios; PATCH aceita campos opcionais.
-- Resta decidir a semântica de `null` no PATCH antes da implementação.
+- PUT exige todos os campos obrigatórios e é a única forma de atualização; é uma extensão ao PRD, que deixa a edição fora de escopo.
 
 ## Estado desta especificação
 
