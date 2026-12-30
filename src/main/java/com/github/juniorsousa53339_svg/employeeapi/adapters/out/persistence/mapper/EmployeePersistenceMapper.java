@@ -1,13 +1,13 @@
 package com.github.juniorsousa53339_svg.employeeapi.adapters.out.persistence.mapper;
 
 import com.github.juniorsousa53339_svg.employeeapi.adapters.out.persistence.entity.EmployeeJpaEntity;
+import com.github.juniorsousa53339_svg.employeeapi.domain.model.Email;
 import com.github.juniorsousa53339_svg.employeeapi.domain.model.Employee;
 import org.springframework.stereotype.Component;
 
 /**
  * Converte objetos do domínio em entidades JPA e vice-versa.
  */
-
 @Component
 public class EmployeePersistenceMapper {
 
@@ -24,6 +24,11 @@ public class EmployeePersistenceMapper {
 
     public Employee toDomain(EmployeeJpaEntity entity) {
 
-        return null;
+        return new Employee(
+                entity.getId(),
+                entity.getName(),
+                new Email(entity.getEmail()),
+                entity.getDepartment()
+        );
     }
 }

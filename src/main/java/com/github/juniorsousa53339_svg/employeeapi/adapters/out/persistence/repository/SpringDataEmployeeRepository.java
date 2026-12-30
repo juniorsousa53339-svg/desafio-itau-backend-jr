@@ -7,4 +7,6 @@ import java.util.Optional;
 
 /** Repositório Spring Data limitado à entidade de persistência. */
 public interface SpringDataEmployeeRepository extends JpaRepository<EmployeeJpaEntity, Long> {
+    boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, Long id);
 }
