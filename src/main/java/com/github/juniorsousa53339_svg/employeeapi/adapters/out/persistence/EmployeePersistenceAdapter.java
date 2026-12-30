@@ -12,4 +12,9 @@ import java.util.Optional;
 /** Adaptador de persistência que implementa a porta de saída por meio do Spring Data JPA. */
 public abstract class EmployeePersistenceAdapter implements EmployeeRepositoryPort {
 
+    @Override
+    public Employee save(Employee employee) {
+        return null;
+    }
+
 }

@@ -2,6 +2,7 @@ package com.github.juniorsousa53339_svg.employeeapi.domain.model;
 
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmployeeDataException;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
@@ -22,6 +23,8 @@ public record Email(String value) {
 
             throw new InvalidEmployeeDataException("E-mail inválido");
         }
+
+        value = value.toLowerCase(Locale.ROOT);
     }
 
     private static boolean hasAllowedLength(String email) {

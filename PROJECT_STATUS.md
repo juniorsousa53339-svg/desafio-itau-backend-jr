@@ -45,8 +45,8 @@ Construir uma API RESTful de gerenciamento de colaboradores para o Desafio Técn
 - H2 configurado como banco único para execução local, testes e Docker; console e Swagger/OpenAPI habilitados somente pelo perfil explícito `h2`.
 
 ### 3. Pendente — implementação funcional:
-- [ ] Implementar entidade rica `Employee` e Value Object `Email`.
-- [ ] Implementar Ports de entrada e saída e os cinco casos de uso.
+- [x] Implementar entidade rica `Employee` e Value Object `Email`.
+- [x] Implementar Ports de entrada e saída e os cinco casos de uso.
 - [ ] Implementar controller REST, DTOs completos, mappers e exception handler.
 - [ ] Implementar entidade JPA, repositório Spring Data e adaptador de persistência.
 - [ ] Implementar unicidade do e-mail com verificação da aplicação e constraint no banco.
