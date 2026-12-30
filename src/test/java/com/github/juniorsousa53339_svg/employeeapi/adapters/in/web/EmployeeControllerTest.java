@@ -95,6 +95,27 @@ class EmployeeControllerTest {
                 .andExpect(status().isConflict());
     }
 
+    @Test
+    void deveAtualizarColaboradorMantendoOProprioEmail() throws Exception {
+        mockMvc.perform(put(localizacaoDeNovoColaborador())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Ana","email":"ana@empresa.com","department":"RH"}"""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value("ana@empresa.com"))
+                .andExpect(jsonPath("$.department").value("RH"));
+    }
+
+    @Test
+    void deveRetornar404QuandoPutUsarIdInexistente() throws Exception {
+        mockMvc.perform(put("/employees/999999")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Ana","email":"ana@empresa.com","department":"TI"}"""))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.message").value("Colaborador não encontrado"));
+    }
+
     private String localizacaoDeNovoColaborador() throws Exception {
         return cadastrar("Ana", "ana@empresa.com", "TI")
                 .andReturn().getResponse().getHeader("Location");
