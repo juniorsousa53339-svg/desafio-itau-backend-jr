@@ -19,15 +19,11 @@ public record Email(String value) {
         if (value == null
                 || value.isBlank()
                 || !BASIC_EMAIL_PATTERN.matcher(value).matches()
-                || !hasAllowedLength(value)) {
+                || value.length() > MAX_EMAIL_LENGTH) {
 
             throw new InvalidEmployeeDataException("E-mail inválido");
         }
 
         value = value.toLowerCase(Locale.ROOT);
-    }
-
-    private static boolean hasAllowedLength(String email) {
-        return email != null && email.length() <= MAX_EMAIL_LENGTH;
     }
 }
