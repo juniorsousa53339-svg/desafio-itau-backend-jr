@@ -95,7 +95,7 @@ Antes de responder ou executar qualquer tarefa, o agente deve consultar `PROJECT
 | Retomada de sessão / troca de IA | — | — | `context-handoff` | `workflow` |
 | Preparação manual de commits | — | `git-commit-assistant` | `engineering-lifecycle` | `workflow` |
 
-Catálogo detalhado de componentes: `cloud/README.md`.
+Catálogo detalhado de componentes: `cloud/README.md`. As skills ficam em `.claude/skills/`; `/verificar-entrega` confere build, testes e critérios de aceite.
 
 ---
 
@@ -108,4 +108,7 @@ Catálogo detalhado de componentes: `cloud/README.md`.
 - ❌ **Regra de negócio em controller:** Controllers nunca realizam checagem de unicidade, cálculo ou regra de negócio.
 - ❌ **Mocks vazios:** Nunca criar testes que apenas verificam chamadas a mocks sem asserções de resultado ou comportamento.
 - ❌ **Ações destrutivas ou automáticas no Git:** Nunca executar `git commit`, `git push`, merge ou rebase sem autorização explícita do desenvolvedor.
+- ❌ **Ampliar o escopo:** Nunca adicionar funcionalidade fora do `docs/prd.md` sem decisão explícita do desenvolvedor.
+- ❌ **Trocar a versão do Java:** O projeto é Java 17; corrigir o build em vez de exigir um JDK mais novo.
+- ❌ **Mudanças grandes de uma vez:** Alterar em blocos pequenos, que o desenvolvedor consiga revisar e commitar por funcionalidade.
 - ❌ **Vazar credenciais:** Nunca inserir tokens, chaves ou senhas em arquivos do repositório ou prompts.

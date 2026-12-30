@@ -1,189 +1,154 @@
-# Employee Management API (`employee-api`)
+# Employee API
 
-API RESTful para gerenciamento de colaboradores internos do Banco Itaú, desenvolvida em **Java com Spring Boot**, aplicando **Domain-Driven Design (DDD)**, **Arquitetura Hexagonal (Ports & Adapters)**, princípios **SOLID**, **testes automatizados** e execução containerizada via **Docker**.
+API REST interna para gerenciar colaboradores, desenvolvida para um desafio técnico de Engenheiro(a) de Software Júnior (Banco Itaú) com **Java 17**, **Spring Boot**, **DDD** e **Arquitetura Hexagonal**.
 
-Este projeto faz parte do Desafio Técnico para Engenheiro(a) de Software Júnior do Banco Itaú e adota uma esteira profissional de desenvolvimento assistida por Inteligência Artificial.
+## Funcionalidades
 
----
+| Método | Endpoint | Função | Sucesso |
+|---|---|---|---|
+| `POST` | `/employees` | Cadastrar colaborador | `201` + `Location` |
+| `GET` | `/employees` | Listar colaboradores | `200` |
+| `PUT` | `/employees/{id}` | Substituir os dados de um colaborador | `200` |
+| `DELETE` | `/employees/{id}` | Remover colaborador | `204` |
 
-## 🛠️ Tecnologias e Ferramentas
+`PUT` é uma extensão deliberada: o [PRD](docs/prd.md) deixa a edição fora de escopo. Não há consulta por ID.
 
-- **Linguagem:** Java 17+
-- **Framework:** Spring Boot 4.2.1
-- **Persistência:** Spring Data JPA / Hibernate
-- **Banco de Dados:** H2 em memória para execução local, testes e Docker
-- **Migrações:** Flyway Database Migration
-- **Validação:** Bean Validation (`jakarta.validation`)
-- **Documentação:** Springdoc OpenAPI 3 / Swagger UI
-- **Build Tool:** Apache Maven via Maven Wrapper (`./mvnw`)
-- **Containerização:** Docker e Docker Compose
-- **Testes:** JUnit 5, Mockito, AssertJ
+### Regras de negócio
 
----
+- Nome (até 100 caracteres), e-mail (até 150) e departamento (até 50) são obrigatórios.
+- O e-mail precisa ter formato válido e é guardado em minúsculas.
+- Dois colaboradores não podem ter o mesmo e-mail. A regra é verificada no caso de uso e garantida por `UNIQUE` no banco.
+- O domínio do e-mail não é restrito, porque o PRD exige apenas formato válido e unicidade.
 
-## 🏛️ Arquitetura da Aplicação (Hexagonal / Ports & Adapters)
+## Tecnologias
 
-A aplicação foi estruturada seguindo a Arquitetura Hexagonal para isolar as regras de negócio de detalhes de infraestrutura e frameworks:
+Java 17 · Spring Boot 4.2.1 · Spring Data JPA · H2 em memória · Flyway · Bean Validation · springdoc (Swagger) · Lombok · Maven Wrapper · JUnit 5, AssertJ e Mockito · JaCoCo · GitHub Actions
 
-- **`domain`:** Núcleo de negócio. Entidade rica `Employee`, Value Objects e regras invariantes (sem anotações de framework).
-- **`application`:** Casos de uso de criação, listagem, atualização por PUT e remoção, além das interfaces de portas de entrada e saída.
-- **`adapters.in.web`:** Adaptadores de entrada HTTP/REST, DTOs de request/response e tratamento global de exceções.
-- **`adapters.out.persistence`:** Adaptadores de persistência com entidades JPA, repositórios Spring Data e implementação da porta de persistência.
+> O desafio cita Spring Boot 3.x; o uso da versão 4.2.1 foi autorizado pela pessoa responsável pelo teste.
 
-Documentação completa da especificação: [`docs/spec.md`](docs/spec.md) | PRD: [`docs/prd.md`](docs/prd.md).
+## Arquitetura
 
-> **Estado atual:** a arquitetura inicial foi estruturada e commitada em `bc34a44`. A implementação funcional dos casos de uso, endpoints, persistência e testes ainda está pendente.
-
----
-
-## 🤖 Engenharia Assistida por IA
-
-O desenvolvimento deste projeto foi conduzido utilizando uma esteira disciplinada de IA com o **Claude Code CLI** e a camada de roteamento local **OmniRoute**, baseando-se no princípio de "especificação antes do código" e revisão humana obrigatória.
-
-- **Instruções e Regras dos Agentes:** [`AGENTS.md`](AGENTS.md)
-- **Diário Completo de Uso de IA (10 seções do desafio):** [`AI_USAGE.md`](AI_USAGE.md)
-- **Status e Acompanhamento do Projeto:** [`PROJECT_STATUS.md`](PROJECT_STATUS.md)
-- **Contexto Técnico:** [`CLOUD.md`](CLOUD.md)
-- **Catálogo de Agentes, Skills e Workflows:** [`cloud/README.md`](cloud/README.md)
-
----
-
-## 🚀 Como Executar o Projeto Localmente
-
-### Pré-requisitos
-- JDK 17 ou superior instalado
-- Git
-
-### 1. Clonar o repositório
-```bash
-git clone git@github.com:juniorsousa53339-svg/desafio-itau-backend-jr.git
-cd desafio-itau-backend-jr
-git switch develop
+```text
+HTTP → adapters/in/web → application (casos de uso) → domain
+                                  ↓ porta de saída
+                         adapters/out/persistence → H2
 ```
 
-### 2. Compilar e executar a aplicação local com H2
-Selecione explicitamente o perfil `h2` para habilitar o console e Swagger UI:
+```text
+src/main/java/.../employeeapi/
+├── domain/            Employee, Email (value object) e exceções
+├── application/       commands, portas de entrada/saída e services
+├── adapters/in/web/   controller, DTOs, mapper e tratamento de erros
+├── adapters/out/persistence/  adapter, mapper, entidade JPA e repositório
+└── infrastructure/    configuração (beans dos casos de uso e OpenAPI)
+```
+
+- O domínio não depende de Spring nem de JPA; a entidade JPA é uma classe separada.
+- Os casos de uso não têm anotações do Spring: são registrados em `UseCaseConfig`.
+- O controller apenas converte HTTP e delega.
+
+## Como executar
+
+Pré-requisitos: JDK 17 e Git.
+
 ```bash
+git clone https://github.com/juniorsousa53339-svg/desafio-itau-backend-jr.git
+cd desafio-itau-backend-jr
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
 ```
-O objetivo `spring-boot:run` desativa a detecção de containers somente na JVM da aplicação (`-XX:-UseContainerSupport`) para contornar uma falha de leitura de cgroups v2 observada no Oracle JDK 17.0.2. Isso desativa a detecção de limites e métricas de recursos do container nessa execução local; a compilação continua direcionada ao Java 17. Em Docker, a aplicação usa a JVM da imagem e não recebe essa opção.
 
-A aplicação usa H2 em memória. A API estará acessível em `http://localhost:8080`; sem perfil `h2`, o banco continua sendo H2, mas o console e a documentação interativa permanecem desabilitados.
+O perfil `h2` habilita o Swagger e o console do banco. Sem ele, a API funciona e os dois ficam desligados.
 
-### IntelliJ IDEA
-Recarregue o projeto pelo painel Maven para sincronizar as dependências e resolver as anotações Spring. Configure um JDK 17+ como **Project SDK** e também como **JRE do Maven Runner**. Se iniciar pela configuração Spring Boot da IDE usando o Oracle JDK 17.0.2 e ocorrer novamente a falha de cgroups, adicione `-XX:-UseContainerSupport` em **Run/Debug Configurations → VM options**, ou selecione um JDK mais recente.
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI: http://localhost:8080/v3/api-docs
+- Console H2: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:employeeapi`, usuário `sa`, sem senha)
 
-Os dados do H2 são reiniciados quando a aplicação encerra e não persistem entre execuções. O processo Java/container usa Eclipse Temurin; OpenJ9 não está configurado neste projeto.
+Os dados ficam em memória e **são perdidos quando a aplicação encerra**.
 
----
+### Nota sobre Java 17 e cgroups
 
-## 🧪 Como Rodar os Testes
+O JDK 17.0.2 pode falhar ao ler cgroups v2 em alguns Linux. O Maven já passa `-XX:-UseContainerSupport` na execução e nos testes. Ao rodar o JAR direto nesse JDK, use `java -XX:-UseContainerSupport -jar target/*.jar`, ou atualize o JDK 17.
 
-Para executar toda a suíte de testes unitários e de integração:
+## Exemplos de chamadas
 
 ```bash
-./mvnw clean test
-```
-
-Para compilar apenas as classes de teste:
-```bash
-./mvnw test-compile
-```
-
----
-
-## 🐳 Como Rodar via Docker / Docker Compose
-
-O Docker Compose executa somente a API; o H2 em memória fica dentro do processo da aplicação.
-
-### Subir a aplicação:
-```bash
-docker compose up -d --build
-```
-
-### Parar os serviços:
-```bash
-docker compose down
-```
-
----
-
-## 📖 Documentação da API (Swagger / OpenAPI)
-
-Com a aplicação em execução pelo perfil local explícito `h2` (consulte a seção anterior), acesse:
-
-- **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html) (o caminho `/swagger-ui.html` também redireciona)
-- **OpenAPI JSON:** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
-- **Console H2:** [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
-
-No formulário do console H2, use JDBC URL `jdbc:h2:mem:employeeapi;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE`, usuário `sa` e senha em branco. O console e o Swagger estão desabilitados fora do perfil local `h2`. O console é uma ferramenta de desenvolvimento e não deve ser exposto em produção. O OpenAPI ainda não lista operações, pois os métodos do controller não foram implementados.
-
----
-
-## 📬 Exemplos de Chamadas à API
-
-### 1. Listar todos os colaboradores
-```bash
-curl -X GET http://localhost:8080/employees
-```
-**Resposta esperada (`200 OK`):**
-```json
-[
-  {
-    "id": 1,
-    "name": "Arnaldo Pereira",
-    "email": "arnaldo@banco.com.br",
-    "department": "Arquitetura"
-  }
-]
-```
-
-### 2. Cadastrar novo colaborador
-```bash
-curl -X POST http://localhost:8080/employees \
+curl -i -X POST http://localhost:8080/employees \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "Renato Pedigoni",
-    "email": "renato@banco.com.br",
-    "department": "E-commerce"
-  }'
+  -d '{"name":"Arnaldo Pereira","email":"arnaldo@banco.com.br","department":"Arquitetura"}'
+
+curl http://localhost:8080/employees
+
+curl -X PUT http://localhost:8080/employees/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Arnaldo Pereira","email":"arnaldo@banco.com.br","department":"E-commerce"}'
+
+curl -i -X DELETE http://localhost:8080/employees/1
 ```
-**Resposta esperada (`201 Created`):**
+
+Resposta do cadastro:
+
+```json
+{"id":1,"name":"Arnaldo Pereira","email":"arnaldo@banco.com.br","department":"Arquitetura"}
+```
+
+### Erros
+
+`400` para dados inválidos, `404` para colaborador inexistente e `409` para e-mail duplicado:
+
 ```json
 {
-  "id": 2,
-  "name": "Renato Pedigoni",
-  "email": "renato@banco.com.br",
-  "department": "E-commerce"
+  "timestamp": "2026-12-30T12:57:58Z",
+  "status": 409,
+  "error": "Conflict",
+  "message": "E-mail já cadastrado",
+  "path": "/employees",
+  "details": []
 }
 ```
 
-### 3. Remover colaborador por ID
-```bash
-curl -X DELETE http://localhost:8080/employees/2
-```
-**Resposta esperada (`204 No Content`)**
+Erros do próprio protocolo (`405`, `415`, rota inexistente) usam o formato padrão do Spring.
 
----
+## Testes
 
-## 📦 Commit manual
-
-Depois de revisar as alterações, você pode prepará-las e fazer o commit manualmente na branch `develop`:
+Verificação completa (build, testes e chamadas HTTP reais), também disponível como a skill `/verificar-entrega`:
 
 ```bash
-git status
-git diff
-git add README.md AGENTS.md CLOUD.md PROJECT_STATUS.md AI_USAGE.md docs/prd.md docs/spec.md docs/SESSION_HANDOFF.md pom.xml Dockerfile docker-compose.yml src/main/resources src/test/java
-
-git diff --cached --check
-git diff --cached
-git commit -m "chore: padronizar persistencia com H2"
+bash scripts/verificar-entrega.sh
 ```
 
-Revise o diff staged antes de confirmar o commit.
+Somente os testes:
 
----
+```bash
+./mvnw clean verify
+```
 
-## 📄 Licença e Entrega
+São 18 testes. O relatório de cobertura fica em `target/site/jacoco/index.html`.
 
-Projeto desenvolvido por **Luciano Junior** para avaliação técnica do Banco Itaú.
+| Nível | O que verifica |
+|---|---|
+| Domínio | invariantes de `Employee` e `Email` |
+| Caso de uso (Mockito) | não salva e-mail duplicado |
+| Persistência (H2) | salvar, buscar, remover e unicidade |
+| HTTP (MockMvc) | contrato dos endpoints e códigos de erro |
+| Documentação | endpoints obrigatórios no OpenAPI |
+
+## Docker
+
+O projeto tem `Dockerfile` (multi-stage, usuário sem privilégios) e `docker-compose.yml`. O CI constrói a imagem, sobe o Compose e roda `scripts/smoke-test.sh` contra o container.
+
+```bash
+docker compose up -d --build
+docker compose down
+```
+
+## CI
+
+O [GitHub Actions](.github/workflows/ci.yml) roda a cada push e pull request: build, testes, relatório JaCoCo como artefato e, em seguida, o teste da aplicação em container.
+
+## Desenvolvimento com IA
+
+Usei agentes de IA com o **OmniRoute** como roteador de modelos (NVIDIA, Claude Code e ChatGPT). A maior parte das linhas de código foi gravada por agentes (cerca de 81%); as regras de negócio, a configuração inicial e as decisões de arquitetura foram construídas em conjunto. Detalhes, decisões e erros corrigidos estão no [`AI_USAGE.md`](AI_USAGE.md); as instruções dadas ao agente, no [`AGENTS.md`](AGENTS.md).
+
+## Documentos
+
+[PRD](docs/prd.md) · [Especificação](docs/spec.md) · [Status](PROJECT_STATUS.md)

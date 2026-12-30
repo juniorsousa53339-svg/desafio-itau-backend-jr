@@ -1,116 +1,52 @@
 # Especificação técnica — Employee API
 
-## Status
+## Objetivo
 
-Especificação atualizada para a arquitetura aprovada, incluindo PUT.
+API REST para cadastrar, listar e remover colaboradores ([PRD](prd.md)), com DDD, SOLID e Arquitetura Hexagonal proporcional ao escopo.
 
-## Objetivo técnico
+**Extensão ao PRD:** atualização completa com `PUT`. O PRD deixa a edição fora de escopo; o `PATCH` chegou a ser especificado e foi removido para não ampliar ainda mais o escopo.
 
-Construir uma API REST para gerenciar colaboradores, aplicando DDD, princípios SOLID e Arquitetura Hexagonal proporcional ao escopo.
+## Contrato HTTP
 
-## Casos de uso
+| Operação | Sucesso | Erros |
+|---|---|---|
+| `POST /employees` | `201`, corpo e `Location` | `400`, `409` |
+| `GET /employees` | `200`, `[]` se vazio | — |
+| `PUT /employees/{id}` | `200` | `400`, `404`, `409` |
+| `DELETE /employees/{id}` | `204` | `400`, `404` |
 
-### Cadastrar colaborador
+Corpo de `POST` e `PUT`: `name`, `email` e `department`, todos obrigatórios. Resposta: `id`, `name`, `email`, `department`.
 
-Entrada mínima:
+Erros tratados pela aplicação têm `timestamp`, `status`, `error`, `message`, `path` e `details`, sem stack trace nem SQL.
 
-```json
-{
-  "name": "Arnaldo Pereira",
-  "email": "arnaldo@banco.com.br",
-  "department": "Arquitetura"
-}
-```
-
-Comportamento esperado:
-
-- aceitar dados válidos;
-- rejeitar nome ausente ou em branco;
-- rejeitar e-mail ausente ou em branco;
-- rejeitar departamento ausente ou em branco;
-- rejeitar e-mail inválido;
-- rejeitar e-mail já cadastrado;
-- persistir e retornar o colaborador criado conforme o contrato definido.
-
-### Listar colaboradores
-
-Comportamento esperado:
-
-- retornar os colaboradores cadastrados;
-- retornar uma coleção vazia quando não houver colaboradores;
-- não expor dados além do contrato público definido.
-
-### Atualizar colaborador com PUT
-
-- Substituir integralmente os dados identificados pelo ID.
-- Rejeitar campos obrigatórios ausentes ou inválidos.
-- Rejeitar e-mail já utilizado por outro colaborador.
-- Retornar erro consistente quando o ID não existir.
-
-### Remover colaborador
-
-Comportamento esperado:
-
-- remover o colaborador identificado pelo caminho;
-- retornar o status HTTP definido para remoção bem-sucedida;
-- retornar erro consistente quando o identificador não existir.
-
-## Contrato HTTP aprovado para implementação
-
-- `POST /employees`: `201 Created` e recomendação de `Location` para o recurso criado.
-- `GET /employees`: `200 OK`, incluindo coleção vazia como `[]`.
-- `PUT /employees/{id}`: `200 OK` após substituição completa.
-- `DELETE /employees/{id}`: `204 No Content` após remoção.
-- Dados inválidos: `400 Bad Request`.
-- Colaborador inexistente: `404 Not Found`.
-- E-mail duplicado: `409 Conflict`.
-- Erros devem usar um formato público consistente, sem stack trace ou detalhes de SQL.
+`Location` identifica o recurso criado, mas não existe `GET /employees/{id}`.
 
 ## Regras de domínio
 
-- Um colaborador precisa ter nome, e-mail e departamento.
-- O e-mail precisa respeitar o formato válido adotado pela aplicação.
-- O e-mail deve ser único.
-- Regras de negócio não devem ficar exclusivamente no controller.
-- A unicidade deve ser protegida também pela persistência para lidar com concorrência.
-
-## Arquitetura planejada
-
-A aplicação deverá ser organizada em quatro áreas conceituais:
-
-- `domain`: entidade, comportamento e regras de negócio.
-- `application`: casos de uso e portas de entrada/saída.
-- `adapters`: entrada HTTP, DTOs e conversão de contratos.
-- `infrastructure`: persistência JPA, configurações e integrações técnicas.
-
-A direção de dependências deve apontar para o domínio. O domínio não deve depender de Spring MVC, JPA ou detalhes do banco.
+- Nome obrigatório, até 100 caracteres.
+- E-mail obrigatório, em formato válido, até 150 caracteres, guardado em minúsculas.
+- Departamento obrigatório, até 50 caracteres.
+- E-mail único, verificado no caso de uso e por restrição no banco.
+- Uma atualização inválida não altera nenhum campo.
 
 ## Critérios de aceitação
 
-| ID | Critério | Teste esperado |
+| ID | Critério | Verificação |
 |---|---|---|
-| CA-01 | É possível listar colaboradores | Teste de caso de uso e/ou integração HTTP |
-| CA-02 | É possível cadastrar colaborador válido | Teste de caso de uso e/ou integração HTTP |
-| CA-03 | É possível remover colaborador existente | Teste de caso de uso e/ou integração HTTP |
-| CA-04 | Nome, e-mail e departamento são obrigatórios | Testes de validação para entradas ausentes/brancas |
-| CA-05 | E-mail deve ser válido | Teste de formato inválido |
-| CA-06 | E-mail não pode duplicar | Teste de regra e restrição de persistência |
-| CA-07 | Colaborador inexistente produz erro consistente ao remover | Teste de caso de uso e/ou integração HTTP |
-| CA-08 | API é documentada com OpenAPI | Verificação da documentação e endpoint Swagger |
-| CA-09 | Aplicação executa via Docker | Verificação de build e execução do container |
-| CA-10 | É possível atualizar integralmente via PUT | Teste do caso de uso e integração HTTP |
+| CA-01 | Listar colaboradores | `EmployeeControllerTest` |
+| CA-02 | Cadastrar colaborador válido | `EmployeeControllerTest` |
+| CA-03 | Remover colaborador | `EmployeeControllerTest`, `EmployeePersistenceAdapterTest` |
+| CA-04 | Campos obrigatórios | `EmployeeControllerTest`, `EmployeeTest` |
+| CA-05 | E-mail válido | `EmailTest`, `EmployeeControllerTest` |
+| CA-06 | E-mail único | `CreateEmployeeServiceTest`, `EmployeePersistenceAdapterTest`, `EmployeeControllerTest` |
+| CA-07 | Remover inexistente retorna erro | `EmployeeControllerTest` |
+| CA-08 | API documentada com OpenAPI | `EmployeeApiInfrastructureTest` |
+| CA-09 | Executar via Docker | job `docker` do CI (`scripts/smoke-test.sh`) |
+| CA-10 | Atualizar com PUT | `EmployeeControllerTest`, `EmployeeTest` |
 
-## Decisões registradas
+## Decisões
 
-- Spring Boot 4.2.1 foi aprovado e permanece no projeto.
-- H2 será usado como banco exclusivo em desenvolvimento, testes e Docker.
-- Flyway será usado para migrations.
-- Requests serão separados por operação; Commands serão separados por caso de uso.
-- `EmployeeResponse` manterá `Long id` nesta API interna.
-- PUT exige todos os campos obrigatórios e é a única forma de atualização; é uma extensão ao PRD, que deixa a edição fora de escopo.
-
-## Estado desta especificação
-
-- A estrutura arquitetural já foi criada e commitada em `bc34a44`.
-- O comportamento funcional, os testes, a execução Docker e a validação Swagger continuam pendentes.
-- Esta especificação deve ser usada como base da próxima implementação.
+- Spring Boot 4.2.1, autorizado pela pessoa responsável pelo teste; Java 17.
+- H2 em memória em desenvolvimento e testes; Flyway controla o schema.
+- DTOs e commands separados por operação.
+- `id` exposto na resposta por ser uma API interna; isso não substitui autorização.
