@@ -169,7 +169,7 @@ Quero que os agentes identifiquem automaticamente quais Skills precisam utilizar
 ## 7. Como verifiquei o código gerado
 
 - **Revisão de diffs** antes dos commits, grupo por grupo. Numa delas, o agente apontou um `findById` que devolvia sempre vazio, e corrigi antes de commitar.
-- **Testes unitários e de integração:** executei a suíte; a versão atual tem 20 testes (`./mvnw clean verify`).
+- **Testes unitários e de integração:** executei a suíte; a versão atual tem 24 testes (`./mvnw clean verify`).
 - **Validação manual:** testei os endpoints pelo Swagger UI.
 - **Container:** subi a aplicação com Docker Compose e rodei `scripts/smoke-test.sh`, com nove verificações e nenhuma falha.
 - **CI:** o GitHub Actions repete o build, os testes e o teste em container a cada push.
