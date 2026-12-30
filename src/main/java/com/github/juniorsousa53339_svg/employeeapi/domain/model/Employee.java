@@ -31,9 +31,9 @@ public class Employee {
         validateDepartment(department);
 
         this.id = id;
-        this.name = name;
+        this.name = name.strip();
         this.email = email;
-        this.department = department;
+        this.department = department.strip();
     }
 
     public void updateDetails(String name, Email email, String department) {
@@ -41,9 +41,9 @@ public class Employee {
         validateEmail(email);
         validateDepartment(department);
 
-        this.name = name;
+        this.name = name.strip();
         this.email = email;
-        this.department = department;
+        this.department = department.strip();
     }
 
     private static void validateName(String name) {

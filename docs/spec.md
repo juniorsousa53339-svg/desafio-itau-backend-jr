@@ -26,6 +26,7 @@ Erros tratados pela aplicação têm `timestamp`, `status`, `error`, `message`, 
 - Nome obrigatório, até 100 caracteres.
 - E-mail obrigatório, em formato válido, até 150 caracteres, guardado em minúsculas.
 - Departamento obrigatório, até 50 caracteres.
+- Espaços no início e no fim do nome e do departamento são removidos.
 - E-mail único, verificado no caso de uso e por restrição no banco.
 - Uma atualização inválida não altera nenhum campo.
 

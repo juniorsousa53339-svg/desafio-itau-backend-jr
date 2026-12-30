@@ -16,6 +16,14 @@ class EmployeeTest {
     }
 
     @Test
+    void deveRemoverEspacosDasPontasDoNomeEDoDepartamento() {
+        Employee employee = new Employee("  Ana  ", email, " TI ");
+
+        assertThat(employee.getName()).isEqualTo("Ana");
+        assertThat(employee.getDepartment()).isEqualTo("TI");
+    }
+
+    @Test
     void naoDeveAlterarNenhumCampoQuandoAtualizacaoForInvalida() {
         Employee employee = new Employee("Ana", email, "TI");
 
