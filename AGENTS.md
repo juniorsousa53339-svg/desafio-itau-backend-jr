@@ -72,7 +72,7 @@ Todo comando deve utilizar o wrapper local do Maven:
   ```
 - **Iniciar a aplicação localmente com H2, Swagger UI e console:**
   ```bash
-  ./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
+  ./mvnw spring-boot:run
   ```
 - **Empacotar a aplicação em JAR:**
   ```bash

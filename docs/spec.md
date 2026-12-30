@@ -50,4 +50,5 @@ Erros tratados pela aplicação têm `timestamp`, `status`, `error`, `message`, 
 - Spring Boot 4.2.1, autorizado pela pessoa responsável pelo teste; Java 17.
 - H2 em memória em desenvolvimento e testes; Flyway controla o schema.
 - DTOs e commands separados por operação.
+- Um único `application.properties`, sem perfis. Swagger e console H2 ficam ligados para a avaliação; em produção, deveriam ser desligados.
 - `id` exposto na resposta por ser uma API interna; isso não substitui autorização.
