@@ -1,4 +1,4 @@
-package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.exception;
+package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.response;
 
 import java.time.Instant;
 import java.util.List;

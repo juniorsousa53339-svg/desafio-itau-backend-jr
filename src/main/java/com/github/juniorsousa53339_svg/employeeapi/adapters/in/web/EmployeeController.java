@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.request.CreateEmployeeRequest;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.request.UpdateEmployeeRequest;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.response.EmployeeResponse;
-import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.exception.ApiErrorResponse;
+import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.response.ApiErrorResponse;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.mapper.EmployeeWebMapper;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.CreateEmployeeUseCase;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.ListEmployeesUseCase;

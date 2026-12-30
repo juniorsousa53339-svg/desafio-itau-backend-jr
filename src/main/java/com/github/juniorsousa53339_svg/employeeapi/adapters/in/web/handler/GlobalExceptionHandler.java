@@ -1,6 +1,6 @@
 package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.handler;
 
-import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.exception.ApiErrorResponse;
+import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.response.ApiErrorResponse;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.EmailAlreadyExistsException;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.EmployeeNotFoundException;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmployeeDataException;
