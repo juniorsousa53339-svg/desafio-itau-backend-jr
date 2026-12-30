@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +20,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Testes de integração do contrato HTTP, da requisição até o H2. */
 @SpringBootTest
 @AutoConfigureMockMvc
-@ActiveProfiles("test")
 @Transactional
 class EmployeeControllerTest {
 
@@ -114,6 +112,49 @@ class EmployeeControllerTest {
                                 {"name":"Ana","email":"ana@empresa.com","department":"TI"}"""))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Colaborador não encontrado"));
+    }
+
+    @Test
+    void deveRetornar400QuandoPutTiverCamposEmBranco() throws Exception {
+        atualizar(localizacaoDeNovoColaborador(), """
+                {"name":"","email":"","department":""}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details.length()").value(3));
+    }
+
+    @Test
+    void deveRetornar400EManterDadosQuandoPutUsarEmailSemDominioCompleto() throws Exception {
+        atualizar(localizacaoDeNovoColaborador(), """
+                {"name":"Bia","email":"bia@empresa","department":"RH"}""")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("E-mail inválido"));
+
+        mockMvc.perform(get("/employees"))
+                .andExpect(jsonPath("$[0].name").value("Ana"))
+                .andExpect(jsonPath("$[0].email").value("ana@empresa.com"))
+                .andExpect(jsonPath("$[0].department").value("TI"));
+    }
+
+    @Test
+    void deveRetornar400QuandoPutExcederTamanhoMaximo() throws Exception {
+        atualizar(localizacaoDeNovoColaborador(), """
+                {"name":"%s","email":"ana@empresa.com","department":"%s"}"""
+                .formatted("a".repeat(101), "b".repeat(51)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details.length()").value(2));
+    }
+
+    @Test
+    void deveRetornar400QuandoPutReceberJsonMalformado() throws Exception {
+        atualizar(localizacaoDeNovoColaborador(), "{\"name\":")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Requisição malformada"));
+    }
+
+    private ResultActions atualizar(String location, String body) throws Exception {
+        return mockMvc.perform(put(location)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
     }
 
     private String localizacaoDeNovoColaborador() throws Exception {
