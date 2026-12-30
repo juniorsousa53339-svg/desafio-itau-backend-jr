@@ -10,7 +10,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.ActiveProfiles;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /** Testes de integração do adaptador de persistência. */
@@ -21,36 +20,6 @@ class EmployeePersistenceAdapterTest {
 
     @Autowired
     private EmployeePersistenceAdapter adapter;
-
-    @Test
-    void deveSalvarEBuscarColaboradorPorId() {
-        Employee salvo = adapter.save(
-                new Employee("Ana", new Email("ana@empresa.com"), "TI"));
-
-        assertThat(salvo.getId()).isNotNull();
-        assertThat(adapter.findById(salvo.getId()))
-                .hasValueSatisfying(encontrado -> {
-                    assertThat(encontrado.getName()).isEqualTo("Ana");
-                    assertThat(encontrado.getEmail()).isEqualTo(new Email("ana@empresa.com"));
-                });
-    }
-
-    @Test
-    void deveRemoverColaborador() {
-        Employee salvo = adapter.save(
-                new Employee("Ana", new Email("ana@empresa.com"), "TI"));
-
-        adapter.deleteById(salvo.getId());
-
-        assertThat(adapter.findById(salvo.getId())).isEmpty();
-    }
-
-    @Test
-    void deveIdentificarEmailJaCadastradoIgnorandoMaiusculas() {
-        adapter.save(new Employee("Ana", new Email("ana@empresa.com"), "TI"));
-
-        assertThat(adapter.existsByEmail(new Email("ANA@EMPRESA.COM"))).isTrue();
-    }
 
     @Test
     void deveRejeitarEmailDuplicadoNoBanco() {

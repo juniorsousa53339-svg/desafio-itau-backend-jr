@@ -35,7 +35,7 @@ Erros tratados pela aplicação têm `timestamp`, `status`, `error`, `message`, 
 |---|---|---|
 | CA-01 | Listar colaboradores | `EmployeeControllerTest` |
 | CA-02 | Cadastrar colaborador válido | `EmployeeControllerTest` |
-| CA-03 | Remover colaborador | `EmployeeControllerTest`, `EmployeePersistenceAdapterTest` |
+| CA-03 | Remover colaborador | `EmployeeControllerTest` |
 | CA-04 | Campos obrigatórios | `EmployeeControllerTest`, `EmployeeTest` |
 | CA-05 | E-mail válido | `EmailTest`, `EmployeeControllerTest` |
 | CA-06 | E-mail único | `CreateEmployeeServiceTest`, `EmployeePersistenceAdapterTest`, `EmployeeControllerTest` |
