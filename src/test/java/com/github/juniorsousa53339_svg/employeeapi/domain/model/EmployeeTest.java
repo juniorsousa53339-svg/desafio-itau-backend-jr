@@ -2,6 +2,7 @@ package com.github.juniorsousa53339_svg.employeeapi.domain.model;
 
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmployeeDataException;
 import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class EmployeeTest {
@@ -12,5 +13,14 @@ class EmployeeTest {
     void deveRejeitarColaboradorSemNome() {
         assertThatThrownBy(() -> new Employee(" ", email, "TI"))
                 .isInstanceOf(InvalidEmployeeDataException.class);
+    }
+
+    @Test
+    void naoDeveAlterarNenhumCampoQuandoAtualizacaoForInvalida() {
+        Employee employee = new Employee("Ana", email, "TI");
+
+        assertThatThrownBy(() -> employee.updateDetails("Bia", email, ""))
+                .isInstanceOf(InvalidEmployeeDataException.class);
+        assertThat(employee.getName()).isEqualTo("Ana");
     }
 }

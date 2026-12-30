@@ -2,6 +2,7 @@ package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.handler;
 
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.exception.ApiErrorResponse;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.EmailAlreadyExistsException;
+import com.github.juniorsousa53339_svg.employeeapi.domain.exception.EmployeeNotFoundException;
 import com.github.juniorsousa53339_svg.employeeapi.domain.exception.InvalidEmployeeDataException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -37,6 +38,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
     public ResponseEntity<ApiErrorResponse> handleMalformedRequest(HttpServletRequest request) {
         return build(HttpStatus.BAD_REQUEST, "Requisição malformada", request, List.of());
+    }
+
+    @ExceptionHandler(EmployeeNotFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleNotFound(EmployeeNotFoundException exception,
+                                                           HttpServletRequest request) {
+        return build(HttpStatus.NOT_FOUND, exception.getMessage(), request, List.of());
     }
 
     @ExceptionHandler(EmailAlreadyExistsException.class)

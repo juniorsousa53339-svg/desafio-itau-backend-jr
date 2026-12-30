@@ -11,6 +11,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -57,6 +58,34 @@ class EmployeeControllerTest {
 
         cadastrar("Outra Ana", "ANA@empresa.com", "RH")
                 .andExpect(status().isConflict());
+    }
+
+    @Test
+    void deveSubstituirDadosComPut() throws Exception {
+        mockMvc.perform(put(localizacaoDeNovoColaborador())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Bia","email":"bia@empresa.com","department":"RH"}"""))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Bia"))
+                .andExpect(jsonPath("$.department").value("RH"));
+    }
+
+    @Test
+    void deveRetornar409QuandoPutUsarEmailDeOutroColaborador() throws Exception {
+        String location = localizacaoDeNovoColaborador();
+        cadastrar("Bia", "bia@empresa.com", "RH");
+
+        mockMvc.perform(put(location)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name":"Ana","email":"bia@empresa.com","department":"TI"}"""))
+                .andExpect(status().isConflict());
+    }
+
+    private String localizacaoDeNovoColaborador() throws Exception {
+        return cadastrar("Ana", "ana@empresa.com", "TI")
+                .andReturn().getResponse().getHeader("Location");
     }
 
     private ResultActions cadastrar(String name, String email, String department) throws Exception {

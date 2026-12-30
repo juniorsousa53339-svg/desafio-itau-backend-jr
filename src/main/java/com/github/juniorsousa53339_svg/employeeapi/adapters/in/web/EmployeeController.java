@@ -2,14 +2,18 @@ package com.github.juniorsousa53339_svg.employeeapi.adapters.in.web;
 
 import lombok.RequiredArgsConstructor;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.request.CreateEmployeeRequest;
+import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.request.UpdateEmployeeRequest;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.dto.response.EmployeeResponse;
 import com.github.juniorsousa53339_svg.employeeapi.adapters.in.web.mapper.EmployeeWebMapper;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.CreateEmployeeUseCase;
 import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.ListEmployeesUseCase;
+import com.github.juniorsousa53339_svg.employeeapi.application.ports.in.UpdateEmployeeUseCase;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +29,7 @@ public class EmployeeController {
 
     private final CreateEmployeeUseCase createEmployeeUseCase;
     private final ListEmployeesUseCase listEmployeesUseCase;
+    private final UpdateEmployeeUseCase updateEmployeeUseCase;
     private final EmployeeWebMapper mapper;
 
     @PostMapping
@@ -43,5 +48,11 @@ public class EmployeeController {
         return listEmployeesUseCase.listEmployees().stream()
                 .map(mapper::toResponse)
                 .toList();
+    }
+
+    @PutMapping("/{id}")
+    public EmployeeResponse update(@PathVariable Long id,
+                                   @Valid @RequestBody UpdateEmployeeRequest request) {
+        return mapper.toResponse(updateEmployeeUseCase.updateEmployee(mapper.toCommand(id, request)));
     }
 }
